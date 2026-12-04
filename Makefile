@@ -34,3 +34,12 @@ eeg-nested-v3:
 
 eeg-nested-v3-photic:
 	nice -n 10 $(PY) modules/eeg_dementia/src/evaluate_v3.py --mode nested --photic
+
+data-ds005048:
+	bash scripts/download_ds005048.sh
+
+eeg-features-harmonized:
+	nice -n 10 $(PY) modules/eeg_dementia/src/features_harmonized.py
+
+eeg-ds005048:
+	nice -n 10 $(PY) modules/eeg_dementia/src/evaluate_ds005048.py --out results/ds005048.json

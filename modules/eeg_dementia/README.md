@@ -111,6 +111,58 @@ make eeg-nested-v3-photic # ~2 h, low priority
 Raw numbers: `results/v3_nested.json`, `results/v3_nested_photic.json`, exploratory screen of the
 region/Riemannian models: `results/v3_screen_full.json`.
 
+## Extra dataset test: ds005048 (40 Hz sound, Tehran) — does not help
+
+Suggested in issue #19. OpenNeuro **ds005048** (CC0): 17 Alzheimer's, 10 healthy, 6 MCI, recorded
+with eyes open while listening to a 40 Hz sound (40 s on, 20 s silence, repeated). It is not a
+resting recording, so we used the 20 s silences ("rest" windows) and the sound-on parts ("stim"
+windows) separately. Only Alzheimer's vs healthy is tested (MCI left out, too few people).
+
+To compare like with like, every dataset went through the same pipeline
+(`features_harmonized.py`): same channel names and order, 1–45 Hz filter, 250 Hz, then the v2
+features. Re-running the v2 protocol on ds004504 with this pipeline gives **86.7%** (v2: 87.2%), so
+the pipeline itself costs nothing.
+
+| Question | Result | Chance / reference |
+|---|---|---|
+| Within ds005048, rest windows, nested CV (27 people) | **45.7% ± 6.3** (AUC 0.38) | 63% (always "AD"); age + sex alone **78%** |
+| Within ds005048, 40 Hz stim windows, nested CV | 48.1% ± 3.0 (AUC 0.37) | 63% |
+| Train on ds004504 → test on ds005048 (fixed model, logreg all features) | 37% (AUC 0.32) | 63% |
+| Same, simple spectral model only | 56% (AUC 0.60) | 63% |
+| Train on ds006036 (same Athens people, eyes open) → test on ds005048, spectral model | 63% (AUC 0.74) | 63% |
+| Train on ds005048 → test on ds004504 (spectral model) | 72% (AUC 0.77) | 55% |
+| ds004504, v2 nested protocol, alone | 86.7% ± 3.2 | 55% |
+| ds004504, v2 nested protocol, **+ ds005048 in every training fold** | 87.7% ± 2.2 (AUC 0.91 vs 0.92) — but each of the 4 models on its own gets 2–6 points **worse** (e.g. logreg 88.2% → 84.1%); the +1 comes from which model was picked, and is within noise | 55% |
+| ds004504, same folds and fixed model, + ds005048 vs alone (20 repeats) | **−3.6 points** (86.8% → 83.2%) | |
+
+Numbers are accuracy per person (mean ± std over repeats). "Domain shift" handling: each dataset's
+features are z-scored within that dataset, without using diagnoses. Results without it are in the
+JSON; they are mixed and no better overall.
+
+**In plain words:** adding these 27 people makes our Alzheimer's model slightly *worse*, not better.
+On their own, the EEG in this dataset doesn't separate Alzheimer's from healthy people in our
+tests at all, while the patients' **age** alone does (they are 13 years older on average: 78.7 vs
+65.9). The classic Alzheimer's EEG sign we rely on (more slow theta waves) is strong in the Athens
+data (AUC 0.80) and absent here (0.49), likely because of eyes open vs closed, the sound task,
+different equipment, and only 27 people. A model trained in one hospital does not carry over to
+the other. So: we keep the current model unchanged. The useful lesson is that we need a
+**resting-state, eyes-closed** dataset from another site, with age-matched groups, to test whether
+our model generalizes.
+
+Caveats: 27 people is very few, so these numbers are noisy (below-chance scores with no real
+signal are a known effect of cross-validation on tiny samples). The first 8 people were recorded
+in a shorter session with a different reference; the data were re-referenced to the average by
+the authors. ds003800 (same group, 13 people with dementia, no healthy controls, may be the same
+people) was not used.
+
+Reproduce:
+```bash
+make data data-photic data-ds005048
+make eeg-features-harmonized   # ~2 min on 4 cores
+make eeg-ds005048              # ~2-3 h on 4 cores, low priority
+```
+Raw numbers: `results/ds005048.json`.
+
 ## Reproduce (v1/v2)
 
 ```bash
