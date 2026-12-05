@@ -42,4 +42,4 @@ eeg-features-harmonized:
 	nice -n 10 $(PY) modules/eeg_dementia/src/features_harmonized.py
 
 eeg-ds005048:
-	nice -n 10 $(PY) modules/eeg_dementia/src/evaluate_ds005048.py --out results/ds005048.json
+	nice -n 10 $(PY) modules/eeg_dementia/src/evaluate_ds005048.py --outdir results/ds005048

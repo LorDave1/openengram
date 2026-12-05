@@ -4,7 +4,8 @@ Why: ds005048 (Tehran, 40 Hz auditory entrainment) differs from ds004504 (Athens
 resting eyes closed) in sampling rate (250 vs 500 Hz), high-pass (1 vs 0.5 Hz) and
 channel names (T7/T8/P7/P8 vs T3/T4/T5/T6). Here every recording is
   1) renamed to the old 10-20 names and put in one channel order,
-  2) band-passed 1-45 Hz and resampled to 250 Hz,
+  2) re-referenced to the average of the 19 channels,
+  3) band-passed 1-45 Hz and resampled to 250 Hz,
 then cut into 4 s windows (2 s step) and passed to the same `window_features` as v2.
 
 For ds005048, each window is tagged with the part of the task it falls in
@@ -47,6 +48,10 @@ def load(path):
     raw = mne.io.read_raw_eeglab(path, preload=True, verbose="error")
     raw.rename_channels({k: v for k, v in RENAME.items() if k in raw.ch_names})
     raw.reorder_channels(CH_ORDER)
+    # ds005048 comes average-referenced; ds004504/ds006036 do not (their channel mean is far
+    # from zero, consistent with the A1-A2 reference the authors describe). Connectivity
+    # features depend strongly on the reference, so put everybody on the average reference.
+    raw.set_eeg_reference("average", verbose="error")
     raw.filter(1.0, 45.0, verbose="error")
     if raw.info["sfreq"] != SF:
         raw.resample(SF, verbose="error")
