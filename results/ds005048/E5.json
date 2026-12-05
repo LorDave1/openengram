@@ -1,0 +1,50 @@
+{
+  "ds005048_rest": {
+    "n_perm": 300,
+    "repeats": 3,
+    "logreg_spectral": {
+      "bal_acc": {
+        "observed": 0.424,
+        "null_mean": 0.513,
+        "null_2.5_97.5": [
+          0.331,
+          0.687
+        ],
+        "p_greater": 0.821,
+        "p_less": 0.186
+      },
+      "auc": {
+        "observed": 0.38,
+        "null_mean": 0.519,
+        "null_2.5_97.5": [
+          0.227,
+          0.783
+        ],
+        "p_greater": 0.831,
+        "p_less": 0.173
+      }
+    },
+    "logreg_all": {
+      "bal_acc": {
+        "observed": 0.417,
+        "null_mean": 0.506,
+        "null_2.5_97.5": [
+          0.325,
+          0.723
+        ],
+        "p_greater": 0.841,
+        "p_less": 0.176
+      },
+      "auc": {
+        "observed": 0.384,
+        "null_mean": 0.502,
+        "null_2.5_97.5": [
+          0.208,
+          0.816
+        ],
+        "p_greater": 0.797,
+        "p_less": 0.206
+      }
+    }
+  }
+}
