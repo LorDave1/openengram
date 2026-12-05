@@ -1,0 +1,735 @@
+{
+  "E1_age_sex_only_ds005048": {
+    "age_sex_only": {
+      "acc": 0.781,
+      "bal_acc": 0.754,
+      "auc": 0.853
+    },
+    "age_by_group": {
+      "A": {
+        "mean": 78.7,
+        "std": 5.9,
+        "min": 68,
+        "max": 89
+      },
+      "C": {
+        "mean": 65.9,
+        "std": 8.2,
+        "min": 54,
+        "max": 81
+      }
+    }
+  },
+  "E1_age_sex_only_ds004504": {
+    "age_sex_only": {
+      "acc": 0.62,
+      "bal_acc": 0.615,
+      "auc": 0.609
+    },
+    "age_by_group": {
+      "A": {
+        "mean": 66.4,
+        "std": 7.9,
+        "min": 49,
+        "max": 79
+      },
+      "C": {
+        "mean": 67.9,
+        "std": 5.4,
+        "min": 57,
+        "max": 78
+      }
+    }
+  },
+  "E1_within_ds005048_rest": {
+    "n_people": {
+      "AD": 17,
+      "healthy": 10
+    },
+    "chance_acc": 0.63,
+    "nested": {
+      "acc": [
+        0.457,
+        0.063
+      ],
+      "bal_acc": [
+        0.411,
+        0.082
+      ],
+      "auc": [
+        0.384,
+        0.042
+      ]
+    },
+    "picks": {
+      "logreg_spectral": 7,
+      "logreg_all": 1,
+      "boosting_all": 7
+    },
+    "per_model_outer_only": {
+      "logreg_spectral": {
+        "acc": [
+          0.481,
+          0.08
+        ],
+        "bal_acc": [
+          0.424,
+          0.08
+        ],
+        "auc": [
+          0.38,
+          0.051
+        ]
+      },
+      "logreg_all": {
+        "acc": [
+          0.481,
+          0.03
+        ],
+        "bal_acc": [
+          0.417,
+          0.058
+        ],
+        "auc": [
+          0.384,
+          0.041
+        ]
+      },
+      "boosting_all": {
+        "acc": [
+          0.407,
+          0.052
+        ],
+        "bal_acc": [
+          0.351,
+          0.053
+        ],
+        "auc": [
+          0.325,
+          0.028
+        ]
+      },
+      "ensemble": {
+        "acc": [
+          0.444,
+          0.0
+        ],
+        "bal_acc": [
+          0.387,
+          0.026
+        ],
+        "auc": [
+          0.345,
+          0.058
+        ]
+      }
+    }
+  },
+  "E1_within_ds005048_stim": {
+    "n_people": {
+      "AD": 17,
+      "healthy": 10
+    },
+    "chance_acc": 0.63,
+    "nested": {
+      "acc": [
+        0.481,
+        0.03
+      ],
+      "bal_acc": [
+        0.41,
+        0.033
+      ],
+      "auc": [
+        0.365,
+        0.036
+      ]
+    },
+    "picks": {
+      "logreg_all": 1,
+      "logreg_spectral": 9,
+      "ensemble": 2,
+      "boosting_all": 3
+    },
+    "per_model_outer_only": {
+      "logreg_spectral": {
+        "acc": [
+          0.469,
+          0.046
+        ],
+        "bal_acc": [
+          0.407,
+          0.036
+        ],
+        "auc": [
+          0.408,
+          0.015
+        ]
+      },
+      "logreg_all": {
+        "acc": [
+          0.444,
+          0.03
+        ],
+        "bal_acc": [
+          0.387,
+          0.031
+        ],
+        "auc": [
+          0.343,
+          0.037
+        ]
+      },
+      "boosting_all": {
+        "acc": [
+          0.444,
+          0.052
+        ],
+        "bal_acc": [
+          0.38,
+          0.038
+        ],
+        "auc": [
+          0.333,
+          0.01
+        ]
+      },
+      "ensemble": {
+        "acc": [
+          0.432,
+          0.017
+        ],
+        "bal_acc": [
+          0.377,
+          0.029
+        ],
+        "auc": [
+          0.331,
+          0.027
+        ]
+      }
+    }
+  },
+  "E2_zds_train_ds004504_test_ds005048_rest": {
+    "logreg_spectral": {
+      "acc": 0.556,
+      "bal_acc": 0.544,
+      "auc": 0.6
+    },
+    "logreg_all": {
+      "acc": 0.37,
+      "bal_acc": 0.315,
+      "auc": 0.318
+    },
+    "boosting_all": {
+      "acc": 0.481,
+      "bal_acc": 0.444,
+      "auc": 0.418
+    },
+    "ensemble": {
+      "acc": 0.444,
+      "bal_acc": 0.394,
+      "auc": 0.347
+    }
+  },
+  "E2_zds_train_ds004504_test_ds005048_stim": {
+    "logreg_spectral": {
+      "acc": 0.556,
+      "bal_acc": 0.544,
+      "auc": 0.641
+    },
+    "logreg_all": {
+      "acc": 0.37,
+      "bal_acc": 0.315,
+      "auc": 0.306
+    },
+    "boosting_all": {
+      "acc": 0.481,
+      "bal_acc": 0.444,
+      "auc": 0.394
+    },
+    "ensemble": {
+      "acc": 0.444,
+      "bal_acc": 0.394,
+      "auc": 0.341
+    }
+  },
+  "E2_zds_train_ds006036_test_ds005048_rest": {
+    "logreg_spectral": {
+      "acc": 0.63,
+      "bal_acc": 0.644,
+      "auc": 0.735
+    },
+    "logreg_all": {
+      "acc": 0.37,
+      "bal_acc": 0.376,
+      "auc": 0.329
+    },
+    "boosting_all": {
+      "acc": 0.37,
+      "bal_acc": 0.335,
+      "auc": 0.306
+    },
+    "ensemble": {
+      "acc": 0.296,
+      "bal_acc": 0.276,
+      "auc": 0.288
+    }
+  },
+  "E2_zds_train_ds005048_rest_test_ds004504": {
+    "logreg_spectral": {
+      "acc": 0.723,
+      "bal_acc": 0.703,
+      "auc": 0.77
+    },
+    "logreg_all": {
+      "acc": 0.585,
+      "bal_acc": 0.538,
+      "auc": 0.587
+    },
+    "boosting_all": {
+      "acc": 0.554,
+      "bal_acc": 0.51,
+      "auc": 0.396
+    },
+    "ensemble": {
+      "acc": 0.538,
+      "bal_acc": 0.486,
+      "auc": 0.49
+    }
+  },
+  "E2_zds_train_ds005048_all_test_ds004504": {
+    "logreg_spectral": {
+      "acc": 0.738,
+      "bal_acc": 0.72,
+      "auc": 0.776
+    },
+    "logreg_all": {
+      "acc": 0.6,
+      "bal_acc": 0.555,
+      "auc": 0.574
+    },
+    "boosting_all": {
+      "acc": 0.462,
+      "bal_acc": 0.43,
+      "auc": 0.361
+    },
+    "ensemble": {
+      "acc": 0.538,
+      "bal_acc": 0.496,
+      "auc": 0.466
+    }
+  },
+  "E2_raw_train_ds004504_test_ds005048_rest": {
+    "logreg_spectral": {
+      "acc": 0.593,
+      "bal_acc": 0.574,
+      "auc": 0.635
+    },
+    "logreg_all": {
+      "acc": 0.444,
+      "bal_acc": 0.456,
+      "auc": 0.376
+    },
+    "boosting_all": {
+      "acc": 0.63,
+      "bal_acc": 0.5,
+      "auc": 0.435
+    },
+    "ensemble": {
+      "acc": 0.444,
+      "bal_acc": 0.394,
+      "auc": 0.365
+    }
+  },
+  "E2_raw_train_ds004504_test_ds005048_stim": {
+    "logreg_spectral": {
+      "acc": 0.593,
+      "bal_acc": 0.574,
+      "auc": 0.629
+    },
+    "logreg_all": {
+      "acc": 0.407,
+      "bal_acc": 0.426,
+      "auc": 0.359
+    },
+    "boosting_all": {
+      "acc": 0.63,
+      "bal_acc": 0.5,
+      "auc": 0.388
+    },
+    "ensemble": {
+      "acc": 0.444,
+      "bal_acc": 0.394,
+      "auc": 0.353
+    }
+  },
+  "E2_raw_train_ds006036_test_ds005048_rest": {
+    "logreg_spectral": {
+      "acc": 0.704,
+      "bal_acc": 0.662,
+      "auc": 0.676
+    },
+    "logreg_all": {
+      "acc": 0.37,
+      "bal_acc": 0.438,
+      "auc": 0.341
+    },
+    "boosting_all": {
+      "acc": 0.519,
+      "bal_acc": 0.576,
+      "auc": 0.576
+    },
+    "ensemble": {
+      "acc": 0.37,
+      "bal_acc": 0.438,
+      "auc": 0.447
+    }
+  },
+  "E2_raw_train_ds005048_rest_test_ds004504": {
+    "logreg_spectral": {
+      "acc": 0.554,
+      "bal_acc": 0.5,
+      "auc": 0.794
+    },
+    "logreg_all": {
+      "acc": 0.554,
+      "bal_acc": 0.5,
+      "auc": 0.668
+    },
+    "boosting_all": {
+      "acc": 0.554,
+      "bal_acc": 0.5,
+      "auc": 0.317
+    },
+    "ensemble": {
+      "acc": 0.554,
+      "bal_acc": 0.5,
+      "auc": 0.598
+    }
+  },
+  "E2_raw_train_ds005048_all_test_ds004504": {
+    "logreg_spectral": {
+      "acc": 0.554,
+      "bal_acc": 0.5,
+      "auc": 0.789
+    },
+    "logreg_all": {
+      "acc": 0.554,
+      "bal_acc": 0.5,
+      "auc": 0.625
+    },
+    "boosting_all": {
+      "acc": 0.554,
+      "bal_acc": 0.5,
+      "auc": 0.357
+    },
+    "ensemble": {
+      "acc": 0.554,
+      "bal_acc": 0.5,
+      "auc": 0.537
+    }
+  },
+  "E3_ds004504_alone": {
+    "n_people": {
+      "AD": 36,
+      "healthy": 29
+    },
+    "chance_acc": 0.554,
+    "nested": {
+      "acc": [
+        0.867,
+        0.032
+      ],
+      "bal_acc": [
+        0.875,
+        0.033
+      ],
+      "auc": [
+        0.92,
+        0.014
+      ]
+    },
+    "picks": {
+      "logreg_spectral": 1,
+      "ensemble": 6,
+      "boosting_all": 6,
+      "logreg_all": 2
+    },
+    "per_model_outer_only": {
+      "logreg_spectral": {
+        "acc": [
+          0.836,
+          0.026
+        ],
+        "bal_acc": [
+          0.832,
+          0.024
+        ],
+        "auc": [
+          0.907,
+          0.015
+        ]
+      },
+      "logreg_all": {
+        "acc": [
+          0.882,
+          0.015
+        ],
+        "bal_acc": [
+          0.891,
+          0.014
+        ],
+        "auc": [
+          0.918,
+          0.004
+        ]
+      },
+      "boosting_all": {
+        "acc": [
+          0.877,
+          0.013
+        ],
+        "bal_acc": [
+          0.886,
+          0.011
+        ],
+        "auc": [
+          0.926,
+          0.011
+        ]
+      },
+      "ensemble": {
+        "acc": [
+          0.887,
+          0.007
+        ],
+        "bal_acc": [
+          0.896,
+          0.007
+        ],
+        "auc": [
+          0.924,
+          0.01
+        ]
+      }
+    }
+  },
+  "E3_ds004504_plus_ds005048_rest": {
+    "n_people": {
+      "AD": 36,
+      "healthy": 29
+    },
+    "chance_acc": 0.554,
+    "nested": {
+      "acc": [
+        0.877,
+        0.022
+      ],
+      "bal_acc": [
+        0.886,
+        0.02
+      ],
+      "auc": [
+        0.91,
+        0.01
+      ]
+    },
+    "picks": {
+      "logreg_all": 2,
+      "ensemble": 6,
+      "boosting_all": 7
+    },
+    "per_model_outer_only": {
+      "logreg_spectral": {
+        "acc": [
+          0.774,
+          0.007
+        ],
+        "bal_acc": [
+          0.759,
+          0.007
+        ],
+        "auc": [
+          0.875,
+          0.004
+        ]
+      },
+      "logreg_all": {
+        "acc": [
+          0.841,
+          0.015
+        ],
+        "bal_acc": [
+          0.843,
+          0.016
+        ],
+        "auc": [
+          0.893,
+          0.006
+        ]
+      },
+      "boosting_all": {
+        "acc": [
+          0.856,
+          0.007
+        ],
+        "bal_acc": [
+          0.865,
+          0.005
+        ],
+        "auc": [
+          0.921,
+          0.007
+        ]
+      },
+      "ensemble": {
+        "acc": [
+          0.867,
+          0.015
+        ],
+        "bal_acc": [
+          0.876,
+          0.013
+        ],
+        "auc": [
+          0.91,
+          0.008
+        ]
+      }
+    }
+  },
+  "E4_paired_test_ds005048_rest": {
+    "logreg_spectral_alone": {
+      "acc": [
+        0.546,
+        0.071
+      ],
+      "bal_acc": [
+        0.482,
+        0.073
+      ],
+      "auc": [
+        0.459,
+        0.074
+      ]
+    },
+    "logreg_spectral_pooled": {
+      "acc": [
+        0.556,
+        0.054
+      ],
+      "bal_acc": [
+        0.572,
+        0.053
+      ],
+      "auc": [
+        0.562,
+        0.064
+      ]
+    },
+    "logreg_all_alone": {
+      "acc": [
+        0.45,
+        0.069
+      ],
+      "bal_acc": [
+        0.386,
+        0.075
+      ],
+      "auc": [
+        0.349,
+        0.066
+      ]
+    },
+    "logreg_all_pooled": {
+      "acc": [
+        0.45,
+        0.065
+      ],
+      "bal_acc": [
+        0.429,
+        0.069
+      ],
+      "auc": [
+        0.319,
+        0.057
+      ]
+    },
+    "logreg_spectral_pooled_minus_alone_acc": [
+      0.009,
+      0.062
+    ],
+    "logreg_all_pooled_minus_alone_acc": [
+      0.0,
+      0.067
+    ]
+  },
+  "E4_paired_test_ds004504": {
+    "logreg_spectral_alone": {
+      "acc": [
+        0.82,
+        0.028
+      ],
+      "bal_acc": [
+        0.815,
+        0.027
+      ],
+      "auc": [
+        0.906,
+        0.018
+      ]
+    },
+    "logreg_spectral_pooled": {
+      "acc": [
+        0.785,
+        0.021
+      ],
+      "bal_acc": [
+        0.771,
+        0.021
+      ],
+      "auc": [
+        0.883,
+        0.017
+      ]
+    },
+    "logreg_all_alone": {
+      "acc": [
+        0.868,
+        0.021
+      ],
+      "bal_acc": [
+        0.876,
+        0.023
+      ],
+      "auc": [
+        0.903,
+        0.017
+      ]
+    },
+    "logreg_all_pooled": {
+      "acc": [
+        0.832,
+        0.023
+      ],
+      "bal_acc": [
+        0.834,
+        0.026
+      ],
+      "auc": [
+        0.884,
+        0.015
+      ]
+    },
+    "logreg_spectral_pooled_minus_alone_acc": [
+      -0.035,
+      0.027
+    ],
+    "logreg_all_pooled_minus_alone_acc": [
+      -0.036,
+      0.019
+    ]
+  },
+  "_note": "Generated by evaluate_ds005048.py, run in parallel parts (--only/--e1/--e3) and merged. Accuracy per person."
+}
