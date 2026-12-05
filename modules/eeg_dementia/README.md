@@ -111,57 +111,91 @@ make eeg-nested-v3-photic # ~2 h, low priority
 Raw numbers: `results/v3_nested.json`, `results/v3_nested_photic.json`, exploratory screen of the
 region/Riemannian models: `results/v3_screen_full.json`.
 
-## Extra dataset test: ds005048 (40 Hz sound, Tehran) — does not help
+## Extra dataset test: ds005048 (40 Hz sound, Tehran) — not used for training, kept as a second test site
 
-Suggested in issue #19. OpenNeuro **ds005048** (CC0): 17 Alzheimer's, 10 healthy, 6 MCI, recorded
-with eyes open while listening to a 40 Hz sound (40 s on, 20 s silence, repeated). It is not a
-resting recording, so we used the 20 s silences ("rest" windows) and the sound-on parts ("stim"
-windows) separately. Only Alzheimer's vs healthy is tested (MCI left out, too few people).
+Suggested in issue #19 by paul188, who also reviewed the first version of this test (PR #24);
+this section is the corrected version. OpenNeuro **ds005048** (CC0): 17 Alzheimer's, 10 healthy,
+6 MCI, recorded with eyes open while listening to a 40 Hz sound (40 s on, 20 s silence,
+repeated). It is not a resting recording, so the 20 s silences ("rest" windows) and the
+sound-on parts ("stim" windows) are used separately. Only Alzheimer's vs healthy is tested.
 
-To compare like with like, every dataset went through the same pipeline
-(`features_harmonized.py`): same channel names and order, 1–45 Hz filter, 250 Hz, then the v2
-features. Re-running the v2 protocol on ds004504 with this pipeline gives **86.7%** (v2: 87.2%), so
-the pipeline itself costs nothing.
+**Same pipeline for every dataset** (`features_harmonized.py`): same channel names and order,
+**average reference** (ds005048 came average-referenced, ds004504/ds006036 did not; the first
+version missed this), 1–45 Hz, 250 Hz, then the v2 features. On ds004504 alone this pipeline gives balanced accuracy 85.7% with the
+v2 nested protocol (v2, original reference: 87.6%), so it costs about 2 points there.
 
-| Question | Result | Chance / reference |
-|---|---|---|
-| Within ds005048, rest windows, nested CV (27 people) | **45.7% ± 6.3** (AUC 0.38) | 63% (always "AD"); age + sex alone **78%** |
-| Within ds005048, 40 Hz stim windows, nested CV | 48.1% ± 3.0 (AUC 0.37) | 63% |
-| Train on ds004504 → test on ds005048 (fixed model, logreg all features) | 37% (AUC 0.32) | 63% |
-| Same, simple spectral model only | 56% (AUC 0.60) | 63% |
-| Train on ds006036 (same Athens people, eyes open) → test on ds005048, spectral model | 63% (AUC 0.74) | 63% |
-| Train on ds005048 → test on ds004504 (spectral model) | 72% (AUC 0.77) | 55% |
-| ds004504, v2 nested protocol, alone | 86.7% ± 3.2 | 55% |
-| ds004504, v2 nested protocol, **+ ds005048 in every training fold** | 87.7% ± 2.2 (AUC 0.91 vs 0.92) — but each of the 4 models on its own gets 2–6 points **worse** (e.g. logreg 88.2% → 84.1%); the +1 comes from which model was picked, and is within noise | 55% |
-| ds004504, same folds and fixed model, + ds005048 vs alone (20 repeats) | **−3.6 points** (86.8% → 83.2%) | |
+**Metrics.** The main number is **balanced accuracy** (chance = 50% whatever the group sizes;
+plain accuracy is misleading here because saying "AD" to everyone in ds005048 gives 63%).
+AUC comes with a bootstrap 95% interval over people. Sensitivity = AD people found,
+specificity = healthy people found. Brier score and log loss score the probabilities
+(lower is better). All splits are by person.
 
-Numbers are accuracy per person (mean ± std over repeats). "Domain shift" handling: each dataset's
-features are z-scored within that dataset, without using diagnoses. Results without it are in the
-JSON; they are mixed and no better overall.
+**The age problem.** In ds005048 the AD group is 13 years older (78.7 vs 65.9). Age alone
+ranks AD above healthy with AUC 0.90; age + sex reach balanced accuracy 75%. In ds004504 the
+groups have the same age (age + sex: 62%). Anything learned *on* ds005048 can be age, not disease.
 
-**In plain words:** adding these 27 people makes our Alzheimer's model slightly *worse*, not better.
-On their own, the EEG in this dataset doesn't separate Alzheimer's from healthy people in our
-tests at all, while the patients' **age** alone does (they are 13 years older on average: 78.7 vs
-65.9). The classic Alzheimer's EEG sign we rely on (more slow theta waves) is strong in the Athens
-data (AUC 0.80) and absent here (0.49), likely because of eyes open vs closed, the sound task,
-different equipment, and only 27 people. A model trained in one hospital does not carry over to
-the other. So: we keep the current model unchanged. The useful lesson is that we need a
-**resting-state, eyes-closed** dataset from another site, with age-matched groups, to test whether
-our model generalizes.
+### Results
 
-Caveats: 27 people is very few, so these numbers are noisy (below-chance scores with no real
-signal are a known effect of cross-validation on tiny samples). The first 8 people were recorded
-in a shorter session with a different reference; the data were re-referenced to the average by
-the authors. ds003800 (same group, 13 people with dementia, no healthy controls, may be the same
-people) was not used.
+| Question | Balanced acc. | AUC [95% CI] | Sens. / Spec. |
+|---|---|---|---|
+| **External test**: train on ds004504, test on ds005048 rest, spectral model | 62% | 0.59 [0.35–0.82] | 65% / 60% |
+| same, all-features model | 39% | 0.44 [0.18–0.71] | 47% / 30% |
+| Train on ds006036 (Athens, eyes open), test on ds005048 rest, spectral | 57% | 0.66 [0.43–0.85] | 53% / 60% |
+| Reverse: train on ds005048 rest, test on ds004504 (no z-scoring), ensemble | 74% | 0.77 [0.65–0.88] | 69% / 79% |
+| same, with z-scoring (range over the 4 models) | 51–55% | 0.52–0.63 | 75–94% / 10–28% |
+| Within ds005048, rest windows, nested CV | 41% ± 8 | 0.38 [0.20–0.64] | 59% / 23% |
+| Within ds005048, 40 Hz windows, nested CV | 41% ± 3 | 0.37 [0.16–0.59] | 69% / 13% |
+| Within ds005048, rest + 40 Hz windows, nested CV | 41% ± 3 | 0.38 [0.17–0.61] | 63% / 20% |
+| ds004504, v2 nested protocol, alone | 85.7% ± 1.6 | 0.91 [0.85–0.98] | 81% / 91% |
+| ds004504, v2 nested protocol, + ds005048 in every training fold | 82.0% ± 1.0 | 0.89 [0.82–0.97] | 78% / 86% |
+| ds004504, same folds, fixed all-features model, + ds005048 vs alone (20 repeats) | −6.0 pts | −0.03 | +2 / **−14** pts |
+| ds004504, same folds, fixed spectral model, + ds005048 vs alone | +2.3 pts | ±0.00 | +1 / +4 pts |
+
+In the nested comparison, adding ds005048 also makes the probabilities worse: Brier 0.115 → 0.133,
+log loss 0.36 → 0.41.
+
+External tests use per-dataset z-scoring (label-free) unless stated; results without it are in
+`results/ds005048/E2.json` and point the same way for the external test.
+
+**Permutation test** (within ds005048, rest windows, fixed linear models, 300 label shuffles
+across people): observed AUC 0.38, the shuffled-label runs give 0.23–0.78 (95% range),
+p = 0.83 for "better than chance". So the below-chance score is ordinary noise, and with
+27 people even a real, moderate signal could not be detected inside this dataset.
+
+**Which features flip between sites** (`E6.json`: person-level AUC of each feature, AD vs
+healthy, in Athens and in Tehran). Of 641 features that clearly separate the groups in Athens,
+265 point the other way in Tehran. The simple **power ratios do not flip** (theta/alpha,
+slow/fast, relative alpha and delta: 0 of 74). Most flips are in **connectivity** (alpha
+coherence 59 of 104, theta wPLI 63 of 104), **Hjorth complexity/mobility**, the **1/f slope**
+and **beta power**. That is why the spectral model transfers a little and the all-features
+model does not. It is not just eyes open vs closed: in the same Athens people, eyes-closed and
+eyes-open feature directions agree almost perfectly (correlation 0.96), while Athens vs Tehran
+agree at 0.16. The classic marker, relative theta power averaged over channels, has AUC 0.87
+[0.78–0.95] in Athens and 0.49 [0.25–0.72] in Tehran (relative delta: 0.73 and 0.74).
+
+**In plain words:** we keep ds005048 **out of training**: adding it makes the full model
+worse on Athens (balanced accuracy 85.7% → 82.0% in the nested test; the fixed full model loses 14 points of specificity, i.e. it calls more healthy people "AD"). The simple
+"brain-rhythm balance" part of the model does carry over to Tehran a little (AUC about 0.6),
+but the interval is so wide (0.35–0.82) that we can't call it proof, and the Tehran patients'
+older age may explain part of it. In the other direction, a model trained only on Tehran
+people does pick out Athens patients (AUC 0.77), where age plays no role, so there is some
+real shared disease signal. The lesson stays the same: the next dataset should be resting,
+eyes-closed, from another site, with groups of similar age. Until then ds005048 is a useful
+second test site, with the age caveat.
+
+Caveats: 27 people is very few. The model choices for the external test (spectral vs all
+features) were made after seeing the first version of these results, so treat them as
+exploratory. The first 8 people had a shorter session with a different recording reference.
+ds003800 (same group, may be the same people, no healthy controls) was not used. A clinician
+should check the age and eyes-open/closed interpretation (`needs-expert-review`).
 
 Reproduce:
 ```bash
 make data data-photic data-ds005048
 make eeg-features-harmonized   # ~2 min on 4 cores
-make eeg-ds005048              # ~2-3 h on 4 cores, low priority
+make eeg-ds005048              # several hours on 4 cores; parts can run in parallel with --only
 ```
-Raw numbers: `results/ds005048.json`.
+Raw numbers: `results/ds005048/*.json`, one file per part, rewritten on every run.
 
 ## Reproduce (v1/v2)
 

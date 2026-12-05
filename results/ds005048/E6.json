@@ -1,0 +1,440 @@
+{
+  "how": "person-level AUC (median over windows), AD=1; >0.5 means higher in AD. 'strong' = |AUC-0.5| >= 0.15 in Athens (ds004504).",
+  "corr_all_features_athens_vs_tehran": 0.16,
+  "corr_athens_closed_vs_open_same_people": 0.959,
+  "n_strong_in_athens": 641,
+  "n_flipped": 265,
+  "by_family": {
+    "abs_alpha": {
+      "n": 19.0,
+      "strong_in_athens": 15.0,
+      "flipped_of_strong": 4.0,
+      "corr_athens_tehran": 0.11
+    },
+    "abs_beta": {
+      "n": 19.0,
+      "strong_in_athens": 12.0,
+      "flipped_of_strong": 7.0,
+      "corr_athens_tehran": -0.399
+    },
+    "abs_delta": {
+      "n": 19.0,
+      "strong_in_athens": 9.0,
+      "flipped_of_strong": 1.0,
+      "corr_athens_tehran": 0.003
+    },
+    "abs_gamma": {
+      "n": 19.0,
+      "strong_in_athens": 1.0,
+      "flipped_of_strong": 1.0,
+      "corr_athens_tehran": -0.533
+    },
+    "abs_theta": {
+      "n": 19.0,
+      "strong_in_athens": 19.0,
+      "flipped_of_strong": 9.0,
+      "corr_athens_tehran": -0.058
+    },
+    "aperiodic_slope": {
+      "n": 19.0,
+      "strong_in_athens": 17.0,
+      "flipped_of_strong": 12.0,
+      "corr_athens_tehran": -0.282
+    },
+    "coh_alpha": {
+      "n": 171.0,
+      "strong_in_athens": 104.0,
+      "flipped_of_strong": 59.0,
+      "corr_athens_tehran": -0.21
+    },
+    "coh_theta": {
+      "n": 171.0,
+      "strong_in_athens": 67.0,
+      "flipped_of_strong": 23.0,
+      "corr_athens_tehran": 0.113
+    },
+    "hjorth_comp": {
+      "n": 19.0,
+      "strong_in_athens": 19.0,
+      "flipped_of_strong": 12.0,
+      "corr_athens_tehran": -0.261
+    },
+    "hjorth_mob": {
+      "n": 19.0,
+      "strong_in_athens": 10.0,
+      "flipped_of_strong": 9.0,
+      "corr_athens_tehran": -0.3
+    },
+    "peak_freq": {
+      "n": 19.0,
+      "strong_in_athens": 19.0,
+      "flipped_of_strong": 6.0,
+      "corr_athens_tehran": 0.119
+    },
+    "rel_alpha": {
+      "n": 19.0,
+      "strong_in_athens": 19.0,
+      "flipped_of_strong": 0.0,
+      "corr_athens_tehran": 0.348
+    },
+    "rel_beta": {
+      "n": 19.0,
+      "strong_in_athens": 15.0,
+      "flipped_of_strong": 7.0,
+      "corr_athens_tehran": -0.441
+    },
+    "rel_delta": {
+      "n": 19.0,
+      "strong_in_athens": 17.0,
+      "flipped_of_strong": 0.0,
+      "corr_athens_tehran": 0.019
+    },
+    "rel_gamma": {
+      "n": 19.0,
+      "strong_in_athens": 0.0,
+      "flipped_of_strong": 0.0,
+      "corr_athens_tehran": 0.056
+    },
+    "rel_theta": {
+      "n": 19.0,
+      "strong_in_athens": 19.0,
+      "flipped_of_strong": 11.0,
+      "corr_athens_tehran": -0.055
+    },
+    "slow_fast": {
+      "n": 19.0,
+      "strong_in_athens": 19.0,
+      "flipped_of_strong": 0.0,
+      "corr_athens_tehran": 0.156
+    },
+    "spec_entropy": {
+      "n": 19.0,
+      "strong_in_athens": 2.0,
+      "flipped_of_strong": 2.0,
+      "corr_athens_tehran": -0.16
+    },
+    "theta_alpha": {
+      "n": 19.0,
+      "strong_in_athens": 19.0,
+      "flipped_of_strong": 0.0,
+      "corr_athens_tehran": 0.461
+    },
+    "wpli_alpha": {
+      "n": 171.0,
+      "strong_in_athens": 135.0,
+      "flipped_of_strong": 39.0,
+      "corr_athens_tehran": 0.021
+    },
+    "wpli_theta": {
+      "n": 171.0,
+      "strong_in_athens": 104.0,
+      "flipped_of_strong": 63.0,
+      "corr_athens_tehran": -0.053
+    }
+  },
+  "top_flipped": {
+    "wpli_theta_P4-F8": {
+      "athens": 0.708,
+      "tehran_rest": 0.165,
+      "athens_eyes_open": 0.573
+    },
+    "coh_alpha_F4-F8": {
+      "athens": 0.154,
+      "tehran_rest": 0.694,
+      "athens_eyes_open": 0.157
+    },
+    "coh_alpha_F7-T6": {
+      "athens": 0.241,
+      "tehran_rest": 0.765,
+      "athens_eyes_open": 0.313
+    },
+    "coh_theta_O2-T4": {
+      "athens": 0.789,
+      "tehran_rest": 0.276,
+      "athens_eyes_open": 0.733
+    },
+    "coh_alpha_P3-F8": {
+      "athens": 0.212,
+      "tehran_rest": 0.718,
+      "athens_eyes_open": 0.292
+    },
+    "coh_alpha_T4-Pz": {
+      "athens": 0.14,
+      "tehran_rest": 0.641,
+      "athens_eyes_open": 0.213
+    },
+    "coh_alpha_Fp1-Fp2": {
+      "athens": 0.162,
+      "tehran_rest": 0.653,
+      "athens_eyes_open": 0.182
+    },
+    "coh_theta_C4-Pz": {
+      "athens": 0.761,
+      "tehran_rest": 0.282,
+      "athens_eyes_open": 0.681
+    },
+    "wpli_theta_T4-T6": {
+      "athens": 0.691,
+      "tehran_rest": 0.212,
+      "athens_eyes_open": 0.605
+    },
+    "coh_alpha_F7-Fz": {
+      "athens": 0.177,
+      "tehran_rest": 0.653,
+      "athens_eyes_open": 0.179
+    },
+    "wpli_theta_F7-F8": {
+      "athens": 0.727,
+      "tehran_rest": 0.253,
+      "athens_eyes_open": 0.629
+    },
+    "coh_alpha_Fp1-F4": {
+      "athens": 0.145,
+      "tehran_rest": 0.618,
+      "athens_eyes_open": 0.148
+    },
+    "coh_alpha_F4-P3": {
+      "athens": 0.289,
+      "tehran_rest": 0.753,
+      "athens_eyes_open": 0.316
+    },
+    "rel_theta_T5": {
+      "athens": 0.887,
+      "tehran_rest": 0.424,
+      "athens_eyes_open": 0.838
+    },
+    "wpli_theta_F8-T6": {
+      "athens": 0.737,
+      "tehran_rest": 0.282,
+      "athens_eyes_open": 0.576
+    },
+    "coh_alpha_F8-Fz": {
+      "athens": 0.17,
+      "tehran_rest": 0.624,
+      "athens_eyes_open": 0.19
+    },
+    "hjorth_comp_T5": {
+      "athens": 0.84,
+      "tehran_rest": 0.388,
+      "athens_eyes_open": 0.813
+    },
+    "coh_alpha_Fp1-Fz": {
+      "athens": 0.239,
+      "tehran_rest": 0.688,
+      "athens_eyes_open": 0.239
+    },
+    "wpli_theta_P4-F7": {
+      "athens": 0.767,
+      "tehran_rest": 0.318,
+      "athens_eyes_open": 0.597
+    },
+    "coh_alpha_F3-Fz": {
+      "athens": 0.146,
+      "tehran_rest": 0.588,
+      "athens_eyes_open": 0.156
+    },
+    "coh_alpha_P3-T4": {
+      "athens": 0.177,
+      "tehran_rest": 0.618,
+      "athens_eyes_open": 0.216
+    },
+    "wpli_theta_F7-Pz": {
+      "athens": 0.668,
+      "tehran_rest": 0.229,
+      "athens_eyes_open": 0.556
+    },
+    "wpli_theta_F8-Pz": {
+      "athens": 0.661,
+      "tehran_rest": 0.224,
+      "athens_eyes_open": 0.523
+    },
+    "coh_alpha_F8-T5": {
+      "athens": 0.222,
+      "tehran_rest": 0.659,
+      "athens_eyes_open": 0.227
+    },
+    "coh_theta_T4-Fz": {
+      "athens": 0.723,
+      "tehran_rest": 0.288,
+      "athens_eyes_open": 0.688
+    }
+  },
+  "channel_mean_markers": {
+    "ds004504": {
+      "rel_delta": {
+        "auc": 0.727,
+        "auc_ci95": [
+          0.605,
+          0.844
+        ]
+      },
+      "rel_theta": {
+        "auc": 0.87,
+        "auc_ci95": [
+          0.777,
+          0.954
+        ]
+      },
+      "rel_alpha": {
+        "auc": 0.21,
+        "auc_ci95": [
+          0.112,
+          0.32
+        ]
+      },
+      "rel_beta": {
+        "auc": 0.265,
+        "auc_ci95": [
+          0.152,
+          0.396
+        ]
+      },
+      "theta_alpha": {
+        "auc": 0.868,
+        "auc_ci95": [
+          0.778,
+          0.947
+        ]
+      },
+      "peak_freq": {
+        "auc": 0.176,
+        "auc_ci95": [
+          0.08,
+          0.29
+        ]
+      }
+    },
+    "ds006036": {
+      "rel_delta": {
+        "auc": 0.736,
+        "auc_ci95": [
+          0.608,
+          0.847
+        ]
+      },
+      "rel_theta": {
+        "auc": 0.835,
+        "auc_ci95": [
+          0.735,
+          0.927
+        ]
+      },
+      "rel_alpha": {
+        "auc": 0.224,
+        "auc_ci95": [
+          0.121,
+          0.34
+        ]
+      },
+      "rel_beta": {
+        "auc": 0.279,
+        "auc_ci95": [
+          0.16,
+          0.41
+        ]
+      },
+      "theta_alpha": {
+        "auc": 0.832,
+        "auc_ci95": [
+          0.73,
+          0.92
+        ]
+      },
+      "peak_freq": {
+        "auc": 0.198,
+        "auc_ci95": [
+          0.094,
+          0.324
+        ]
+      }
+    },
+    "ds005048_rest": {
+      "rel_delta": {
+        "auc": 0.741,
+        "auc_ci95": [
+          0.512,
+          0.935
+        ]
+      },
+      "rel_theta": {
+        "auc": 0.494,
+        "auc_ci95": [
+          0.253,
+          0.718
+        ]
+      },
+      "rel_alpha": {
+        "auc": 0.359,
+        "auc_ci95": [
+          0.112,
+          0.618
+        ]
+      },
+      "rel_beta": {
+        "auc": 0.512,
+        "auc_ci95": [
+          0.288,
+          0.759
+        ]
+      },
+      "theta_alpha": {
+        "auc": 0.618,
+        "auc_ci95": [
+          0.376,
+          0.841
+        ]
+      },
+      "peak_freq": {
+        "auc": 0.441,
+        "auc_ci95": [
+          0.206,
+          0.688
+        ]
+      }
+    },
+    "ds005048_stim": {
+      "rel_delta": {
+        "auc": 0.641,
+        "auc_ci95": [
+          0.406,
+          0.859
+        ]
+      },
+      "rel_theta": {
+        "auc": 0.518,
+        "auc_ci95": [
+          0.282,
+          0.741
+        ]
+      },
+      "rel_alpha": {
+        "auc": 0.371,
+        "auc_ci95": [
+          0.112,
+          0.635
+        ]
+      },
+      "rel_beta": {
+        "auc": 0.453,
+        "auc_ci95": [
+          0.241,
+          0.7
+        ]
+      },
+      "theta_alpha": {
+        "auc": 0.641,
+        "auc_ci95": [
+          0.406,
+          0.865
+        ]
+      },
+      "peak_freq": {
+        "auc": 0.444,
+        "auc_ci95": [
+          0.215,
+          0.682
+        ]
+      }
+    }
+  }
+}
