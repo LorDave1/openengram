@@ -9,3 +9,8 @@ torch==2.15.0
 eeglabio
 pymatreader
 pyriemann==0.12
+# Curtin 2026 replication (modules/eeg_dementia/src/curtin)
+antropy==0.2.3
+meegkit==0.2.0
+mne-icalabel==0.10.0
+onnxruntime==1.32.0

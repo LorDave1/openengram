@@ -1,0 +1,6 @@
+{
+ "AD_vs_FTD": {
+  "epoch_bal_acc": 0.98,
+  "person_majority_bal_acc": 1.0
+ }
+}
