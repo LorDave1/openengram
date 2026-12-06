@@ -1,0 +1,13 @@
+{
+ "AD_vs_FTD": {
+  "fixed_k_C": [
+   200,
+   0.01
+  ],
+  "observed_bal_acc_5fold": 0.5,
+  "null_mean": 0.5092,
+  "null_95th": 0.5949,
+  "n_perm": 100,
+  "p_value": 0.5941
+ }
+}

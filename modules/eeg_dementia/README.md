@@ -197,6 +197,27 @@ make eeg-ds005048              # several hours on 4 cores; parts can run in para
 ```
 Raw numbers: `results/ds005048/*.json`, one file per part, rewritten on every run.
 
+## Replication of the Curtin 2026 benchmark (AD vs FTD 78%?)
+
+A 2026 paper from Curtin University (Wang et al., arXiv:2609.22092) used this same dataset and
+reported **78% for AD vs FTD**, far above our ~63%. We rebuilt their pipeline from the paper
+(their code link is an empty placeholder): our own ASR + ICA cleaning of the raw recordings,
+10 s epochs, 1,596 spectral/complexity/wPLI features, mutual-information selection and a linear
+SVM, all fitted inside the training people, leave-one-person-out.
+
+| Task | Paper | Our replication (same protocol) |
+|---|---|---|
+| AD vs healthy | 87.7% | **89.2%** (balanced 90.3%, AUC 0.92) |
+| AD vs FTD | 78.0% (balanced 77.2%) | **62.1%** (balanced 51.8%, AUC 0.56), chance 62%, permutation p = 0.59 |
+
+**In plain words:** their method works as described for Alzheimer's vs healthy, so our copy is
+not broken. But for Alzheimer's vs FTD it does no better than always guessing "Alzheimer's".
+We found no sign of the classic leak (splitting one person's EEG between training and test
+gives ~100% here, not 78%). Our best reading: small numbers (the two accuracies are not
+significantly different, p = 0.07), details missing from the paper, and a pipeline tuned by
+looking at outer results. AD vs FTD still needs more people. Full details, leakage checks and
+reproduction steps: [src/curtin/README.md](src/curtin/README.md).
+
 ## Reproduce (v1/v2)
 
 ```bash

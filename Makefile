@@ -43,3 +43,21 @@ eeg-features-harmonized:
 
 eeg-ds005048:
 	nice -n 10 $(PY) modules/eeg_dementia/src/evaluate_ds005048.py --outdir results/ds005048
+
+# Curtin 2026 replication (arXiv:2609.22092). Heavy: ~30 min cleaning + ~1 h features +
+# several hours of leave-one-person-out evaluation on 4 cores. Run in the cloud or overnight.
+data-raw:
+	bash scripts/download_ds004504_raw.sh
+
+curtin-preprocess:
+	nice -n 10 $(PY) modules/eeg_dementia/src/curtin/preprocess.py
+
+curtin-features:
+	OMP_NUM_THREADS=1 nice -n 10 $(PY) modules/eeg_dementia/src/curtin/features.py --source clean
+	OMP_NUM_THREADS=1 nice -n 10 $(PY) modules/eeg_dementia/src/curtin/features.py --source derivatives
+
+curtin-eval:
+	for p in loso leak_select leak_epoch nested perm; do \
+	  OMP_NUM_THREADS=1 nice -n 10 $(PY) modules/eeg_dementia/src/curtin/evaluate.py --part $$p --tasks AD_vs_FTD; done
+	OMP_NUM_THREADS=1 nice -n 10 $(PY) modules/eeg_dementia/src/curtin/evaluate.py --part loso --tasks AD_vs_FTD --source derivatives
+	OMP_NUM_THREADS=1 nice -n 10 $(PY) modules/eeg_dementia/src/curtin/evaluate.py --part loso --tasks AD_vs_CN FTD_vs_CN 3class
