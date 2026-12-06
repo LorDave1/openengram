@@ -18,7 +18,7 @@ Repository", but the link is an empty placeholder (checked 2026-12-06).
 | Task (LOSO) | People | Chance (majority) | Paper: acc / bal. acc / AUC | **Our replication: acc / bal. acc / AUC [95% CI]** |
 |---|---|---|---|---|
 | AD vs healthy | 65 | 55.4% | 87.7% / 87.6% / 0.91 | 89.2% / 90.3% / 0.92 [0.84-0.98] |
-| FTD vs healthy |  |  | 82.7% / n/r / n/r | still running, added in a follow-up commit |
+| FTD vs healthy | 51 | 56.9% | 82.7% / n/r / n/r | 74.5% / 72.1% / 0.74 [0.58-0.89] |
 | **AD vs FTD** | 58 | 62.1% | 78.0% / 77.2% / 0.82 | 62.1% / 51.8% / 0.56 [0.41-0.71] |
 | 3 groups |  |  | 70.5% / 70.4% / 0.79 | still running, added in a follow-up commit |
 
@@ -27,7 +27,8 @@ as well as they say (89.2% vs their 87.7%), so our copy is not broken. On the qu
 that matters here, Alzheimer's vs FTD, the same method gets 62.1% accuracy, which is
 what you get by always answering "Alzheimer's" (62% of this group has AD). Balanced accuracy is
 51.8% and a label-shuffling test finds no real signal (p = 0.59). We could not
-reproduce their 78%.
+reproduce their 78%. FTD vs healthy also comes out lower than theirs (about 75% vs 83%),
+close to what our own v2 model already gets (76%).
 
 ## What we checked about leakage
 
