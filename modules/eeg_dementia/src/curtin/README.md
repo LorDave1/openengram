@@ -20,7 +20,7 @@ Repository", but the link is an empty placeholder (checked 2026-12-06).
 | AD vs healthy | 65 | 55.4% | 87.7% / 87.6% / 0.91 | 89.2% / 90.3% / 0.92 [0.84-0.98] |
 | FTD vs healthy | 51 | 56.9% | 82.7% / n/r / n/r | 74.5% / 72.1% / 0.74 [0.58-0.89] |
 | **AD vs FTD** | 58 | 62.1% | 78.0% / 77.2% / 0.82 | 62.1% / 51.8% / 0.56 [0.41-0.71] |
-| 3 groups |  |  | 70.5% / 70.4% / 0.79 | still running, added in a follow-up commit |
+| 3 groups | 87 | 41.4% | 70.5% / 70.4% / 0.79 | 58.6% / 53.3% / 0.74 |
 
 **In plain words:** we copied their method step by step. On Alzheimer's vs healthy it works
 as well as they say (89.2% vs their 87.7%), so our copy is not broken. On the question
@@ -28,7 +28,8 @@ that matters here, Alzheimer's vs FTD, the same method gets 62.1% accuracy, whic
 what you get by always answering "Alzheimer's" (62% of this group has AD). Balanced accuracy is
 51.8% and a label-shuffling test finds no real signal (p = 0.59). We could not
 reproduce their 78%. FTD vs healthy also comes out lower than theirs (about 75% vs 83%),
-close to what our own v2 model already gets (76%).
+close to what our own v2 model already gets (76%). Three groups: 58.6% vs their 70.5%
+(our v2 model: 63.3%).
 
 ## What we checked about leakage
 

@@ -208,7 +208,9 @@ SVM, all fitted inside the training people, leave-one-person-out.
 | Task | Paper | Our replication (same protocol) |
 |---|---|---|
 | AD vs healthy | 87.7% | **89.2%** (balanced 90.3%, AUC 0.92) |
+| FTD vs healthy | 82.7% | 74.5% (balanced 72.1%, AUC 0.74) |
 | AD vs FTD | 78.0% (balanced 77.2%) | **62.1%** (balanced 51.8%, AUC 0.56), chance 62%, permutation p = 0.59 |
+| 3 groups | 70.5% | 58.6% (balanced 53.3%), chance 41% |
 
 **In plain words:** their method works as described for Alzheimer's vs healthy, so our copy is
 not broken. But for Alzheimer's vs FTD it does no better than always guessing "Alzheimer's".
