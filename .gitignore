@@ -8,3 +8,7 @@ data/
 *.set
 *.fdt
 results/*.log
+# Cejnek EEG raw data and generated audits
+*.mat
+dataset.zip
+cejnek_*audit*.csv

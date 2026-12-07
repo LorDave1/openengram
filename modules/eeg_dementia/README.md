@@ -220,6 +220,167 @@ significantly different, p = 0.07), details missing from the paper, and a pipeli
 looking at outer results. AD vs FTD still needs more people. Full details, leakage checks and
 reproduction steps: [src/curtin/README.md](src/curtin/README.md).
 
+## Candidate external dataset: Cejnek EEG (Czech Republic, #19)
+
+The Cejnek dataset provides resting-state, eyes-closed EEG from another
+recording site, with broadly age-matched AD and healthy control groups.
+It is a candidate for external AD vs healthy evaluation only, not training.
+
+- Dataset: https://doi.org/10.6084/m9.figshare.5450293
+- Paper: https://doi.org/10.1007/s11517-021-02427-6
+- Dataset license: CC BY 4.0.
+- Published cohort: 59 AD, 7 MCI and 102 healthy controls.
+- Published mean ages: AD 70.5, MCI 67.0 and healthy controls 72.2 years.
+- Documented sampling rates: 128 and 256 Hz.
+
+### Dataset audit
+
+The research loader (`src/cejnek_loader.py`) discovers MATLAB recordings,
+assigns provisional subject IDs, validates signal matrices, generates
+per-recording audit CSVs and summarizes spectral confounding indicators.
+
+| Group | Published participants | Potential subject IDs | Recordings |
+|---|---:|---:|---:|
+| AD | 59 | 57 | 305 |
+| MCI | 7 | 7 | 56 |
+| Healthy controls | 102 | 102 | 110 |
+| Total | 168 | 166 | 471 |
+
+AD33 and AD44 contain no recordings. The 100 directly stored control
+files receive provisional filename-based subject IDs. Their independence
+and correspondence to individual participants remain unverified.
+
+All 471 recordings passed the descriptive metadata and spectral
+inspection. This does not establish suitability for model evaluation.
+
+### Signal formats and preprocessing
+
+| MATLAB variable | Provisional channel count | Recordings |
+|---|---:|---:|
+| export | 17 | 1 |
+| export | 18 | 6 |
+| export | 19 | 361 |
+| export | 20 | 3 |
+| segmenty | 22 | 84 |
+| segmenty | 25 | 16 |
+
+The smaller matrix dimension is treated as the provisional channel axis.
+This is an orientation heuristic, not verified electrode metadata.
+
+The audit records matrix shape, documented sampling rate, amplitude
+range, constant rows, nonfinite values, and exploratory indicators of
+z-scoring and detrending.
+
+The export and segmenty formats show substantial differences in amplitude,
+integer-valued samples, centering and constant rows. Signal units and
+preprocessing history are not established. Extra rows must not be
+assumed to be non-EEG channels without confirmation.
+
+### Device and spectral confounding
+
+The paper describes two recording systems and reports that all healthy
+controls were recorded on one system, while AD and MCI recordings came
+from both systems. Individual device assignments are not verified.
+
+Welch spectral analysis examines:
+
+- Relative power around 50 Hz.
+- Power around 50 Hz relative to neighboring frequency bands.
+- Relative power between 40 and 60 Hz.
+- Relative power between 64 and 120 Hz for documented 256 Hz recordings.
+
+The 128 Hz export recordings show strong suppression around 50 Hz,
+consistent with possible notch filtering. The 256 Hz export recordings
+and 128 Hz segmenty recordings have different spectral signatures.
+These differences may reflect devices, preprocessing or both.
+
+Spectral summaries report recording-level statistics and subject-level
+statistics. Subject-level summaries first calculate the median within
+each potential subject, then aggregate across subjects within each
+format group. Seven potential subjects occur in multiple format groups,
+so those groups are not independent.
+
+The 128 Hz, 19-row export subset contains 107 AD recordings from 24
+potential subjects and 10 control recordings from two potential subjects.
+This subset is too small on the control side for robust external
+validation and is not a verified same-device cohort.
+
+### Reproduce the research audit
+
+Download the pinned Figshare version 1 archive using the provided script
+from the repository root:
+
+```bash
+bash scripts/download_cejnek.sh "$HOME/cejnek-data"
+```
+
+The script verifies the archive size, the published Figshare MD5 checksum
+and a locally established SHA-256 checksum. It refuses to overwrite
+existing archives or download into the repository.
+
+The script requires Bash, curl, Git, mktemp, Python 3.9 or newer, and a
+destination filesystem supporting hard links.
+
+Manually extract the verified archive outside the repository.
+The extracted dataset directory must contain AD, MCI, CONTROL
+and readme.txt.
+
+The download script has passed simulated successful-download and
+corrupted-archive integration tests. Live network execution of the
+script has not been tested.
+
+Use Python 3.12 and the repository's pinned NumPy and SciPy versions.
+
+```bash
+python -m pip install numpy==2.5.5 scipy==1.18.1
+
+python -m unittest discover -s modules/eeg_dementia/tests -p "test_*.py" -v
+
+python -m modules.eeg_dementia.src.cejnek_loader audit \
+    --data /path/to/dataset \
+    --output /path/outside/repository/cejnek_audit.csv
+
+python -m modules.eeg_dementia.src.cejnek_loader spectra \
+    --data /path/to/dataset
+```
+
+Audit CSVs must remain outside the repository and dataset directory.
+Existing output files are not overwritten.
+
+### Engineering verification
+
+- 471 of 471 recordings inspected successfully by both audit commands.
+- 166 potential subject IDs discovered.
+- 11 spectral format groups identified.
+- 65 automated tests covering discovery, validation, numerical errors,
+  subject aggregation, output protection and CLI behavior.
+- Windows test run: 60 passed, five skipped because symbolic links
+  were unavailable. Pinned-version Linux CI verification remains pending.
+- No raw recordings or generated per-recording audits are committed.
+
+### Scientific limitations and evaluation status
+
+The following remain unresolved:
+
+- Exact electrode names and channel order.
+- Identity and purpose of additional signal rows.
+- Signal units and scaling.
+- Original reference montage and preprocessing history.
+- Stored sampling-rate verification.
+- Recording device assignments.
+- Independence of provisional control subject IDs.
+
+The dataset authors have been contacted for clarification.
+
+No electrode harmonization, average re-referencing, model training or
+external model evaluation has been performed on this dataset.
+
+All 471 recordings remain marked as not evaluation-ready. Any future
+external evaluation requires verified metadata, a defensible device
+confounding assessment and maintainer approval.
+
+Research only; see [SAFETY.md](../../SAFETY.md).
+
 ## Reproduce (v1/v2)
 
 ```bash
