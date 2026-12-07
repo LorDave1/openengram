@@ -61,3 +61,10 @@ curtin-eval:
 	  OMP_NUM_THREADS=1 nice -n 10 $(PY) modules/eeg_dementia/src/curtin/evaluate.py --part $$p --tasks AD_vs_FTD; done
 	OMP_NUM_THREADS=1 nice -n 10 $(PY) modules/eeg_dementia/src/curtin/evaluate.py --part loso --tasks AD_vs_FTD --source derivatives
 	OMP_NUM_THREADS=1 nice -n 10 $(PY) modules/eeg_dementia/src/curtin/evaluate.py --part loso --tasks AD_vs_CN FTD_vs_CN 3class
+
+# Drug repurposing on Hetionet (modules/drug_repurposing). Light: ~30 s, < 3 GB RAM.
+data-hetionet:
+	bash scripts/download_hetionet.sh
+
+drug-repurposing:
+	nice -n 10 $(PY) modules/drug_repurposing/src/run.py
