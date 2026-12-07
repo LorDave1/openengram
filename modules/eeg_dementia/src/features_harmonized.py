@@ -14,7 +14,14 @@ that straddle a boundary are dropped. The first 2 s of each segment are skipped
 so the brain's response to the sound switching on/off does not leak in.
 
 Groups: A = Alzheimer's (ds005048: "Mild AD" or "Moderate AD"), C = healthy,
-F = FTD (ds004504 only), M = MCI (ds005048 only). Unlabeled people are dropped.
+F = FTD (ds004504 and brainlat), M = MCI (ds005048 only). Unlabeled people are dropped.
+
+BrainLat (Synapse syn51549340, CC0; scripts/download_brainlat.py) is recorded with a
+128-channel Biosemi cap, not the 19-electrode 10-20 cap. Its recordings are projected onto
+the 19 10-20 positions with spherical-spline interpolation (MNE `interpolate_to`), then go
+through the same steps as the others. The site (Argentina "AR" / Chile "CL") is kept in the
+`site` column so evaluations can test for site effects. BrainLat was band-passed 0.5-40 Hz
+by its authors, so use `--hf 40` for every dataset when BrainLat is compared or pooled.
 """
 import argparse
 import sys
@@ -43,23 +50,70 @@ DATASETS = {
 }
 
 
-def load(path):
+BRAINLAT_GROUPS = {"1_AD": "A", "2_bvFTD": "F", "5_HC": "C"}
+HF = 45.0  # low-pass edge (Hz), set from --hf
+
+
+def read_eeglab(path):
+    """Continuous recording; an epoched file is returned as a list of epochs (no window may
+    cross an epoch boundary)."""
+    try:
+        raw = mne.io.read_raw_eeglab(path, preload=True, verbose="error")
+        return raw, None
+    except (TypeError, ValueError):
+        ep = mne.read_epochs_eeglab(path, verbose="error")
+        info = ep.info
+        data = ep.get_data()
+        raw = mne.io.RawArray(np.concatenate(list(data), axis=1), info, verbose="error")
+        n = data.shape[2]
+        return raw, [(i * n, (i + 1) * n) for i in range(len(data))]
+
+
+def to_1020(raw):
+    """Biosemi 128 (A1..D32) -> the 19 10-20 positions by spherical-spline interpolation."""
+    biosemi = mne.channels.make_standard_montage("biosemi128")
+    cap = [c for c in raw.ch_names if c in biosemi.ch_names]
+    if len(cap) >= 100:  # Biosemi names: keep only cap electrodes (drops EXG/ECG), use standard positions
+        raw.pick(cap)
+        raw.set_montage(biosemi, verbose="error")
+    elif raw.get_montage() is None:
+        raise ValueError(f"unknown channel names, cannot place electrodes: {raw.ch_names[:8]}...")
+    target = mne.channels.make_standard_montage("standard_1020")
+    new = {"T3": "T7", "T4": "T8", "T5": "P7", "T6": "P8"}
+    pos = target.get_positions()["ch_pos"]
+    ch_pos = {c: pos[new.get(c, c)] for c in CH_ORDER}
+    sensors = mne.channels.make_dig_montage(ch_pos=ch_pos, coord_frame="head")
+    if raw.info["bads"]:
+        raw.interpolate_bads(verbose="error")
+    return raw.interpolate_to(sensors, method="spline")
+
+
+def load(path, brainlat=False):
     warnings.filterwarnings("ignore")
-    raw = mne.io.read_raw_eeglab(path, preload=True, verbose="error")
+    if brainlat:
+        raw, bounds = read_eeglab(path)
+        raw = to_1020(raw)
+    else:
+        raw, bounds = mne.io.read_raw_eeglab(path, preload=True, verbose="error"), None
     raw.rename_channels({k: v for k, v in RENAME.items() if k in raw.ch_names})
     raw.reorder_channels(CH_ORDER)
     # ds005048 comes average-referenced; ds004504/ds006036 do not (their channel mean is far
     # from zero, consistent with the A1-A2 reference the authors describe). Connectivity
     # features depend strongly on the reference, so put everybody on the average reference.
     raw.set_eeg_reference("average", verbose="error")
-    raw.filter(1.0, 45.0, verbose="error")
-    if raw.info["sfreq"] != SF:
+    sf0 = raw.info["sfreq"]
+    raw.filter(1.0, HF, verbose="error")
+    if sf0 != SF:
         raw.resample(SF, verbose="error")
-    return raw.get_data() * 1e6  # volts -> microvolts
+    if bounds is not None:
+        bounds = [(int(a * SF / sf0), int(b * SF / sf0)) for a, b in bounds]
+    return raw.get_data() * 1e6, bounds  # volts -> microvolts
 
 
-def segments(n, events):
+def segments(n, events, bounds=None):
     """List of (start, stop, label) in samples."""
+    if bounds is not None:
+        return [(a, b, "rest") for a, b in bounds]
     if events is None:
         return [(0, n, "rest")]
     ev = pd.read_csv(events, sep="\t")
@@ -73,16 +127,17 @@ def segments(n, events):
 
 
 def process(job):
-    ds, sid, group, path, events = job
-    data = load(path)
+    ds, sid, group, path, events, site = job
+    data, bounds = load(path, brainlat=ds == "brainlat")
     iu = np.triu_indices(len(CH_ORDER), 1)
     pairs = [f"{CH_ORDER[i]}-{CH_ORDER[j]}" for i, j in zip(*iu)]
     win, step = int(WIN_S * SF), int(STEP_S * SF)
     rows, w = [], 0
-    for s0, e0, lab in segments(data.shape[1], events):
+    for s0, e0, lab in segments(data.shape[1], events, bounds):
         for s in range(s0, e0 - win + 1, step):
             per_ch, conn = window_features(data[:, s:s + win], SF, iu)
-            row = {"dataset": ds, "subject": f"{ds}_{sid}", "group": group, "segment": lab, "window": w}
+            row = {"dataset": ds, "site": site, "subject": f"{ds}_{sid}", "group": group,
+                   "segment": lab, "window": w}
             for k, v in per_ch.items():
                 row.update({f"{k}_{c}": val for c, val in zip(CH_ORDER, v)})
             for k, v in conn.items():
@@ -99,7 +154,20 @@ def jobs_for(ds, root):
         if g is None:
             continue
         yield (ds, r.participant_id, g, root / pat.format(sid=r.participant_id),
-               root / evpat.format(sid=r.participant_id) if evpat else None)
+               root / evpat.format(sid=r.participant_id) if evpat else None, ds)
+
+
+def jobs_brainlat(root):
+    """root/<1_AD|2_bvFTD|5_HC>/<AR|CL>/sub-X/eeg/*.set, as laid out on Synapse."""
+    for gdir, g in BRAINLAT_GROUPS.items():
+        for f in sorted((root / gdir).glob("*/sub-*/eeg/*.set")):
+            site, sid = f.parts[-4], f.parts[-3]
+            yield ("brainlat", sid, g, f, None, f"brainlat_{site}")
+
+
+def _set_hf(hf):
+    global HF
+    HF = hf
 
 
 if __name__ == "__main__":
@@ -107,14 +175,17 @@ if __name__ == "__main__":
     ap.add_argument("--datasets", nargs="+", default=["ds005048", "ds004504", "ds006036"])
     ap.add_argument("--data", type=Path, default=Path("data"))
     ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--hf", type=float, default=45.0, help="low-pass edge (Hz); 40 when BrainLat is involved")
     a = ap.parse_args()
+    HF = a.hf
+    tag = "" if a.hf == 45.0 else f"_hf{int(a.hf)}"
     for ds in a.datasets:
-        jobs = list(jobs_for(ds, a.data / ds))
-        with ProcessPoolExecutor(a.workers) as ex:
+        jobs = list(jobs_brainlat(a.data / ds)) if ds == "brainlat" else list(jobs_for(ds, a.data / ds))
+        with ProcessPoolExecutor(a.workers, initializer=_set_hf, initargs=(a.hf,)) as ex:
             dfs = list(ex.map(process, jobs))
         df = pd.concat(dfs, ignore_index=True)
-        num = df.columns.difference(["dataset", "subject", "group", "segment", "window"])
+        num = df.columns.difference(["dataset", "site", "subject", "group", "segment", "window"])
         df[num] = df[num].astype("float32")
-        out = a.data / f"features_harmonized_{ds}.parquet"
+        out = a.data / f"features_harmonized{tag}_{ds}.parquet"
         df.to_parquet(out)
         print("saved", out, df.shape, df.groupby("group").subject.nunique().to_dict(), flush=True)

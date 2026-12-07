@@ -68,3 +68,12 @@ data-hetionet:
 
 drug-repurposing:
 	nice -n 10 $(PY) modules/drug_repurposing/src/run.py
+
+data-brainlat:
+	$(PY) scripts/download_brainlat.py
+
+eeg-features-brainlat:
+	nice -n 10 $(PY) modules/eeg_dementia/src/features_harmonized.py --hf 40 --datasets brainlat ds004504
+
+eeg-brainlat:
+	nice -n 10 $(PY) modules/eeg_dementia/src/evaluate_brainlat.py

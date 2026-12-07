@@ -14,3 +14,4 @@ antropy==0.2.3
 meegkit==0.2.0
 mne-icalabel==0.10.0
 onnxruntime==1.32.0
+synapseclient  # only for scripts/download_brainlat.py (BrainLat EEG, free Synapse account)

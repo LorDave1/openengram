@@ -42,7 +42,7 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-META = ["dataset", "subject", "group", "segment", "window"]
+META = ["dataset", "site", "subject", "group", "segment", "window"]
 SPECTRAL = ("rel_", "theta_alpha", "slow_fast", "peak_freq")
 LOG_COLS = ("rel_", "theta_alpha", "slow_fast")
 CLASSES = ["A", "C"]
