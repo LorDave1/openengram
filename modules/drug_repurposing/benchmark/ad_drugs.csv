@@ -1,0 +1,28 @@
+hetionet_id,name,category,evidence,reference
+DB00843,Donepezil,approved_for_AD,Approved symptomatic AD treatment (cholinesterase inhibitor),Hetionet CtD edge (PharmacotherapyDB)
+DB00674,Galantamine,approved_for_AD,Approved symptomatic AD treatment (cholinesterase inhibitor),Hetionet CtD edge (PharmacotherapyDB)
+DB00989,Rivastigmine,approved_for_AD,Approved symptomatic AD treatment (cholinesterase inhibitor),Hetionet CtD edge (PharmacotherapyDB)
+DB01043,Memantine,approved_for_AD,Approved symptomatic AD treatment (NMDA antagonist),Hetionet CtD edge (PharmacotherapyDB)
+DB00788,Naproxen,failed_rct,No benefit in mild-moderate AD; no prevention benefit,Aisen et al. JAMA 2003; ADAPT Research Group Arch Neurol 2008
+DB00482,Celecoxib,failed_rct,No prevention benefit (ADAPT),ADAPT Research Group Arch Neurol 2008
+DB01076,Atorvastatin,failed_rct,No benefit in mild-moderate AD (LEADe),Feldman et al. Neurology 2010
+DB00641,Simvastatin,failed_rct,No benefit in mild-moderate AD (CLASP),Sano et al. Neurology 2011
+DB00412,Rosiglitazone,failed_rct,No benefit in Phase 3 (mild-moderate AD),Gold et al. Dement Geriatr Cogn Disord 2010
+DB01132,Pioglitazone,failed_rct,No delay of MCI due to AD (TOMMORROW),Burns et al. Lancet Neurol 2021
+DB00678,Losartan,failed_rct,No effect on brain atrophy (RADAR),Kehoe et al. Lancet Neurol 2021
+DB06712,Nilvadipine,failed_rct,No benefit in mild-moderate AD (NILVAD),Lawlor et al. PLoS Med 2018
+DB00254,Doxycycline,failed_rct,No benefit (DARAD; with rifampicin),Molloy et al. J Am Geriatr Soc 2013
+DB01045,Rifampicin,failed_rct,No benefit (DARAD; with doxycycline),Molloy et al. J Am Geriatr Soc 2013
+DB01017,Minocycline,failed_rct,No benefit in mild AD (MADE),Howard et al. JAMA Neurol 2020
+DB00577,Valaciclovir,failed_rct,No benefit in early AD with HSV seropositivity (VALAD),Devanand et al. JAMA 2025 (PMID 41405855)
+DB00313,Valproic Acid,failed_rct,No benefit; faster brain volume loss,Tariot et al. Arch Gen Psychiatry 2011
+DB01611,Hydroxychloroquine,failed_rct,No benefit in early AD,Van Gool et al. Lancet 2001
+DB00635,Prednisone,failed_rct,No benefit in AD,Aisen et al. Neurology 2000
+DB00286,Conjugated Estrogens,failed_rct,No benefit in women with AD; higher dementia risk in WHIMS (with progestin),Mulnard et al. JAMA 2000; Shumaker et al. JAMA 2003
+DB00307,Bexarotene,failed_rct,No change in primary amyloid outcome (BEAT-AD),Cummings et al. Alzheimers Res Ther 2016
+DB01202,Levetiracetam,mixed,No overall benefit; possible benefit in subgroup with epileptiform activity (LEV-AD),Vossel et al. JAMA Neurol 2021
+DB01356,Lithium,mixed,Small MCI trials; 2025 study links lithium deficiency to AD in mice and human brain tissue,Forlenza et al. Br J Psychiatry 2011; Aron et al. Nature 2025
+DB00203,Sildenafil,observational_conflicting,Network-medicine top hit + lower AD risk in claims data; not replicated in Medicare emulation,Fang et al. Nat Aging 2021; Desai et al. Brain Commun 2022
+DB00331,Metformin,in_trial,Phase 2/3 prevention trial ongoing (MAP),NCT04098666
+DB04868,Nilotinib,in_trial,Small phase 2; phase 3 ongoing,Turner et al. Ann Clin Transl Neurol 2020; NCT05143528
+DB01254,Dasatinib,in_trial,Senolytic (with quercetin) pilot and phase 2 trials,Gonzales et al. Nat Med 2023
