@@ -18,6 +18,7 @@
 <link rel="canonical" href="https://lordave1.github.io/openengram/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"OpenEngram","description":"Open-source, community-built research on dementia: EEG, tau spread, drug repurposing and speech markers. Research only, not a medical device.","codeRepository":"https://github.com/LorDave1/openengram","url":"https://lordave1.github.io/openengram/","license":"https://www.apache.org/licenses/LICENSE-2.0","programmingLanguage":"Python","founder":{"@type":"Person","name":"David Abramov"},"author":{"@type":"Person","name":"David Abramov"},"keywords":"dementia, Alzheimer's disease, frontotemporal dementia, EEG, machine learning, open science"}</script>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&localStorage.getItem('oe-still')!=='1')document.documentElement.classList.add('js')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Rubik:wght@500;600;700&family=Inter:wght@400;500;600&family=Heebo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -174,6 +175,7 @@ nav.links a:hover { color: var(--ink); }
 .tool:hover { background: rgba(255,255,255,.1); }
 .tool[aria-pressed="true"] { background: var(--ink); color: var(--night); }
 #app.still *, #app.still *::before, #app.still *::after { animation-play-state: paused !important; }
+#app.still .aura { display: none; }
 
 /* families + FAQ + news + pulse */
 .family { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
@@ -290,6 +292,129 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
 .rv { transition: transform .9s cubic-bezier(.2,.8,.2,1); }
 .rv.pending { transform: translateY(28px); }
 
+/* ===== motion layer (all of it is switched off by prefers-reduced-motion and by the pause button) ===== */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 30; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--neural), var(--memory)); box-shadow: 0 0 14px rgba(255,197,110,.7); pointer-events: none; }
+#app[dir="rtl"] .progress { transform-origin: 100% 50%; background: linear-gradient(270deg, var(--neural), var(--memory)); }
+.grain { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.aura { position: fixed; left: 0; top: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px; z-index: 1; pointer-events: none; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgba(127,214,255,.13), rgba(255,197,110,.06) 40%, transparent 65%); transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .5s; will-change: transform; }
+.aura.on { opacity: 1; }
+#stage .fallback { animation: aurora 22s ease-in-out infinite alternate; }
+@keyframes aurora { to { transform: translate3d(-6vmax, 3vmax, 0) scale(1.15) rotate(8deg); } }
+
+header.top { transition: background .4s, box-shadow .4s; }
+header.top .wrap { transition: padding .4s cubic-bezier(.2,.8,.2,1); }
+header.top.scrolled { background: rgba(8,11,24,.82); box-shadow: 0 12px 40px -20px rgba(0,0,0,.9); }
+header.top.scrolled .wrap { padding-block: 8px; }
+.brand svg { animation: spin 14s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+nav.links > a { position: relative; }
+nav.links > a::after { content: ""; position: absolute; inset: auto 0 -5px 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--neural), var(--memory)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+#app[dir="rtl"] nav.links > a::after { transform-origin: 100% 50%; }
+nav.links > a:hover::after, nav.links > a:focus-visible::after { transform: scaleX(1); }
+
+/* living gradient on highlighted words */
+.memory-text { background-size: 220% 100%; animation: shimmer 7s ease-in-out infinite alternate; }
+@keyframes shimmer { to { background-position: 100% 0; } }
+
+/* hero entrance */
+.js .hero .copy > :not(h1), .js .hero .scrollcue { animation: rise 1s cubic-bezier(.2,.8,.2,1) both; }
+.js .hero .copy > :nth-child(1) { animation-delay: .15s; }
+.js .hero .copy > :nth-child(3) { animation-delay: .75s; }
+.js .hero .copy > :nth-child(4) { animation-delay: .9s; }
+.js .hero .copy > :nth-child(5) { animation-delay: 1.05s; }
+.js .hero .copy > :nth-child(6) { animation-delay: 1.2s; }
+.js .hero .scrollcue { animation-delay: 1.5s; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); filter: blur(6px); } }
+.js .hero h1:not(.sp) { animation: late 0s 3s both; }
+@keyframes late { from { opacity: 0; } }
+.hero .copy, .hero .scrollcue { will-change: transform, opacity; }
+
+/* word-by-word headings */
+.sp .w { display: inline-block; transition: transform .95s cubic-bezier(.2,.8,.2,1), opacity .8s, filter .8s; transition-delay: calc(var(--i, 0) * 60ms + var(--base, 0ms)); }
+.sp.pending .w { opacity: 0; transform: translateY(.75em) rotate(5deg) scale(.96); filter: blur(12px); }
+
+/* buttons: light sweep */
+.btn { overflow: hidden; isolation: isolate; }
+.btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-120%); transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.btn:hover::after { transform: translateX(120%); }
+.btn.primary { animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 50% { box-shadow: 0 0 34px -4px rgba(255,197,110,.55); } }
+.builder .btn.primary { animation-name: breathe-b; }
+@keyframes breathe-b { 50% { box-shadow: 0 0 34px -4px rgba(127,214,255,.55); } }
+
+/* story: active card lights up, stage rail */
+.step .card { transition: border-color .5s, transform .8s cubic-bezier(.2,.8,.2,1), opacity .6s, box-shadow .6s; }
+#app.gl .step .card { opacity: .5; transform: scale(.965); }
+#app.gl .step.on .card { opacity: 1; transform: none; box-shadow: 0 0 0 1px rgba(255,197,110,.25), 0 30px 90px -40px rgba(255,197,110,.55); }
+.step .card { position: relative; overflow: hidden; }
+.step .card::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px; background: linear-gradient(180deg, var(--memory), #ff7a4d); transform: scaleY(0); transform-origin: 50% 0; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+.step.on .card::before { transform: scaleY(1); }
+.rail { position: fixed; inset-inline-end: 22px; top: 50%; z-index: 15; display: flex; flex-direction: column; gap: 14px; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .5s; }
+.rail.show { opacity: 1; }
+.rail i { width: 8px; height: 8px; border-radius: 50%; background: rgba(184,191,224,.35); transition: transform .5s cubic-bezier(.2,.8,.2,1), background .5s, box-shadow .5s; }
+.rail i.on { background: var(--memory); transform: scale(1.9); box-shadow: 0 0 16px var(--memory); }
+
+/* marquee band driven by scroll */
+.band { position: relative; z-index: 2; overflow: hidden; padding-block: 28px; direction: ltr; pointer-events: none; }
+.band div { display: inline-block; white-space: nowrap; font-family: "Sora", sans-serif; font-weight: 700; font-size: clamp(3rem, 11vw, 9rem); line-height: 1; letter-spacing: -.03em; color: transparent; -webkit-text-stroke: 1px rgba(160,175,255,.3); transform: translate3d(var(--x, 0px), 0, 0); will-change: transform; }
+.band b { font-weight: 700; -webkit-text-stroke: 0; background: linear-gradient(100deg, var(--memory), var(--neural)); -webkit-background-clip: text; background-clip: text; opacity: .85; }
+
+/* reveal: rise out of blur */
+.rv { transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .9s, filter .9s, border-color .35s; transition-delay: var(--d, 0ms); }
+.rv.pending { transform: translateY(46px) scale(.97); opacity: 0; filter: blur(8px); }
+.rv.tilting { transition: transform .18s ease-out, border-color .35s; transition-delay: 0s; }
+
+/* rotating light border */
+.lit { position: relative; }
+.lit::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0 62%, var(--neural) 78%, var(--memory) 90%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: orbit 7s linear infinite; }
+@keyframes orbit { to { --ang: 360deg; } }
+
+/* idea flow: the three boxes fire in sequence */
+.flow .node { animation: fire 4.5s ease-in-out infinite; }
+.flow .node:nth-child(3) { animation-delay: 1.5s; }
+.flow .node:nth-child(5) { animation-delay: 3s; }
+@keyframes fire { 0%, 30%, 100% { box-shadow: 0 0 0 0 rgba(255,197,110,0); } 12% { box-shadow: 0 0 0 1px rgba(255,197,110,.55), 0 0 60px -10px rgba(255,197,110,.55); } }
+.flow .nicon svg { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.flow .node:hover .nicon svg { transform: scale(1.18) rotate(-8deg); }
+
+/* tilt cards */
+.glow, .node, .path { transform-style: preserve-3d; }
+.status::before { animation: none; }
+.live .status::before { animation: ping 1.8s ease-out infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,197,110,.7); } 100% { box-shadow: 0 0 0 12px rgba(255,197,110,0); } }
+
+/* results: bars grow, live EEG trace */
+.bar { transition: width 1.6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 160ms); overflow: hidden; }
+.bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.6) 50%, transparent 70%); transform: translateX(-100%); animation: sweep 3.4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .35s + 1.6s); }
+@keyframes sweep { 0% { transform: translateX(-100%); } 45%, 100% { transform: translateX(100%); } }
+.chart.pending .bar { width: 0 !important; }
+.chancemark { transition: opacity .6s 1.3s, transform .6s 1.3s cubic-bezier(.2,.8,.2,1); }
+.chart.pending .chancemark { opacity: 0; transform: scaleY(0); }
+.eeg { display: block; width: 100%; height: 64px; margin-bottom: 22px; overflow: hidden; opacity: .9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.eeg svg { display: block; height: 100%; width: 200%; animation: eegmove 9s linear infinite; direction: ltr; }
+.eeg path { fill: none; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+@keyframes eegmove { to { transform: translateX(-50%); } }
+
+/* FAQ, news, steps, seats */
+.faq details { transition: border-color .35s, background .35s; }
+.faq details[open] { border-color: rgba(255,197,110,.45); background: rgba(255,197,110,.05); }
+.faq details[open] > div { animation: rise .5s cubic-bezier(.2,.8,.2,1); }
+.news li, .rules li, .steps li, .seat, .pulse a, .ladder div { transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .9s, filter .9s, border-color .35s, background .35s; transition-delay: var(--d, 0ms); }
+.news li:hover { transform: translateX(6px); }
+#app[dir="rtl"] .news li:hover { transform: translateX(-6px); }
+.seat:hover, .pulse a:hover, .ladder div:hover { transform: translateY(-4px); border-color: rgba(127,214,255,.5); }
+.mono-av.big { animation: halo 3.6s ease-in-out infinite; }
+@keyframes halo { 50% { box-shadow: 0 0 0 8px rgba(255,197,110,.08), 0 0 50px -4px rgba(255,197,110,.75); } }
+
+#app.still .hero .copy > *, #app.still .hero .scrollcue, #app.still .hero h1 { animation: none !important; }
+@media (hover: none), (max-width: 900px) { .aura, .rail { display: none; } }
+
 @media (max-width: 900px) {
   .results, .grid3, .paths, .family { grid-template-columns: 1fr; }
   .seats { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -325,7 +450,8 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .rv.pending { transform: none; }
+  .rv.pending { transform: none; opacity: 1; filter: none; }
+  .aura, .rail, .progress { display: none; }
 }
 </style>
 </head>
@@ -333,6 +459,10 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
 <div id="app" data-lang="en" dir="ltr">
 <div id="stage" aria-hidden="true"><div class="fallback"></div></div>
 <div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="aura" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <a class="skip" href="#top"><span lang="en">Skip to content</span><span lang="he">דלגו לתוכן</span></a>
 <header class="top">
@@ -394,7 +524,7 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
     <div class="step" data-brain="0" data-pos="side">
       <div class="card rv">
         <span class="eyebrow"><span lang="en">The scale</span><span lang="he">ההיקף</span></span>
-        <div class="bignum memory-text">57M</div>
+        <div class="bignum memory-text" data-count="57" data-suffix="M">57M</div>
         <p><span lang="en">people were living with dementia worldwide in 2021, with nearly 10 million new cases every year. Alzheimer's disease is the most common cause, behind roughly 60–70% of cases.</span><span lang="he">אנשים חיו עם דמנציה בעולם ב-2021, ובכל שנה מתווספים כמעט 10 מיליון חולים חדשים. מחלת אלצהיימר היא הגורם הנפוץ ביותר, בערך 60–70% מהמקרים.</span></p>
         <span class="src">WHO, Dementia fact sheet (2023)</span>
       </div>
@@ -423,6 +553,8 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
     </div>
   </div>
 </section>
+
+<div class="band" aria-hidden="true"><div>OPEN DATA · <b>OPEN CODE</b> · OPEN SCIENCE · <b>OPEN ENGRAM</b> · OPEN DATA · <b>OPEN CODE</b> · OPEN SCIENCE · </div></div>
 
 <section class="glass" id="families" data-brain="0" data-pos="dim">
   <div class="wrap">
@@ -453,7 +585,7 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
   </div>
 </section>
 
-<section class="glass" id="how" data-brain="0" data-pos="center">
+<section class="glass" id="how" data-brain="0" data-pos="center" data-shape="net">
   <div class="wrap">
     <div class="head mission rv">
       <span class="eyebrow"><span lang="en">The idea</span><span lang="he">הרעיון</span></span>
@@ -494,7 +626,7 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
         <h2><span lang="en">Four ways in. Three need a leader.</span><span lang="he">ארבעה כיווני מחקר. שלושה מחפשים מוביל.</span></h2>
       </div>
       <div class="grid4">
-        <a class="glow live rv" href="https://github.com/LorDave1/openengram/tree/main/modules/eeg_dementia">
+        <a class="glow live lit rv" href="https://github.com/LorDave1/openengram/tree/main/modules/eeg_dementia">
           <span class="status"><span lang="en">Working baseline</span><span lang="he">גרסה ראשונה עובדת</span></span>
           <h3><span lang="en">Brain waves (EEG)</span><span lang="he">גלי מוח (EEG)</span></h3>
           <p><span lang="en">Can a routine resting EEG tell Alzheimer's or frontotemporal dementia apart from healthy aging?</span><span lang="he">האם בדיקת EEG שגרתית במנוחה יכולה להבדיל בין אלצהיימר או דמנציה פרונטו-טמפורלית לבין הזדקנות בריאה?</span></p>
@@ -532,7 +664,8 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
         <p><span lang="en">88 people from one hospital: 36 with Alzheimer's, 23 with frontotemporal dementia (FTD), 29 healthy. Each person is scored only by a model that never saw their recordings.</span><span lang="he">88 אנשים מבית חולים אחד: 36 עם אלצהיימר, 23 עם דמנציה פרונטו-טמפורלית (FTD), ו-29 בריאים. כל אדם נבדק רק על ידי מודל שמעולם לא ראה את ההקלטות שלו.</span></p>
       </div>
       <div class="results">
-        <figure class="chart" style="margin:0" aria-label="Accuracy per person compared with chance level">
+        <figure class="chart" id="chart" style="margin:0" aria-label="Accuracy per person compared with chance level">
+          <div class="eeg" id="eeg" aria-hidden="true"></div>
           <div id="bars"></div>
           <div class="axis" aria-hidden="true"><span></span><div class="ticks" id="ticks"></div><span></span></div>
           <div class="key">
@@ -570,7 +703,7 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
         <p><span lang="en">Everything happens in the open, and everyone is credited by name, whether they wrote code or shared expertise.</span><span lang="he">הכל קורה בגלוי, וכל אחד מקבל קרדיט בשמו, בין אם כתב קוד ובין אם שיתף ידע מקצועי.</span></p>
       </div>
       <div class="paths">
-        <div class="path expert rv">
+        <div class="path expert lit rv">
           <span class="eyebrow"><span lang="en">For doctors, scientists and professors</span><span lang="he">לרופאים, מדענים ופרופסורים</span></span>
           <h3><span lang="en">Give your knowledge. No code, no Git needed.</span><span lang="he">תנו את הידע שלכם. בלי קוד ובלי Git.</span></h3>
           <ul class="ticks-list">
@@ -584,7 +717,7 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
             <a class="btn ghost magnet" href="https://github.com/LorDave1/openengram/issues/new?template=04-scientific-advisor.yml"><span lang="en">Become an advisor</span><span lang="he">להיות יועץ מדעי</span></a>
           </div>
         </div>
-        <div class="path builder rv">
+        <div class="path builder lit rv">
           <span class="eyebrow"><span lang="en">For programmers and data scientists</span><span lang="he">למתכנתים ומדעני נתונים</span></span>
           <h3><span lang="en">Turn that knowledge into models.</span><span lang="he">להפוך את הידע הזה למודלים.</span></h3>
           <ul class="ticks-list">
@@ -617,7 +750,7 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
         <h2><span lang="en">The people behind OpenEngram</span><span lang="he">האנשים שמאחורי OpenEngram</span></h2>
         <p><span lang="en">Open to all, reviewed by people who know their field. Strong contributors can apply for a role and grow into the core team, with their name on this page.</span><span lang="he">פתוח לכולם, ונבדק על ידי אנשים שמכירים את התחום. תורמים חזקים יכולים לבקש תפקיד ולהתקדם עד לצוות המרכזי, עם השם שלהם בעמוד הזה.</span></p>
       </div>
-      <div class="founder-card rv">
+      <div class="founder-card lit rv">
         <span class="mono-av big" aria-hidden="true">DA</span>
         <div>
           <span class="eyebrow"><span lang="en">Founder &amp; lead maintainer</span><span lang="he">מייסד ומנהל ראשי</span></span>
@@ -758,11 +891,11 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
     { en: 'All 3 groups', he: 'שלוש הקבוצות', acc: 63.3, chance: 40.9 }
   ];
   var bars = document.getElementById('bars');
-  data.forEach(function (d) {
-    var r = document.createElement('div'); r.className = 'row';
+  data.forEach(function (d, i) {
+    var r = document.createElement('div'); r.className = 'row'; r.style.setProperty('--i', i);
     r.innerHTML = '<span class="lbl"><span lang="en">' + d.en + '</span><span lang="he">' + d.he + '</span></span>' +
       '<div class="track"><div class="bar" style="width:' + d.acc + '%"></div><div class="chancemark" style="inset-inline-start:calc(' + d.chance + '% - 1.5px)" title="chance ' + d.chance + '%"></div></div>' +
-      '<span class="val">' + d.acc.toFixed(1) + '%</span>';
+      '<span class="val" data-count="' + d.acc + '" data-dec="1" data-suffix="%">' + d.acc.toFixed(1) + '%</span>';
     bars.appendChild(r);
   });
   var ticks = document.getElementById('ticks');
@@ -777,10 +910,120 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
     el.addEventListener('pointerleave', function () { el.style.transform = ''; });
   });
 
-  /* ---------- gentle reveal (position only; text is always visible) ---------- */
-  if (!reduce && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.rv').forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('pending'); io.observe(el); } });
+  /* ---------- motion layer: everything here is skipped for prefers-reduced-motion ---------- */
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function countUp(el) {
+    if (el.dataset.done) return; el.dataset.done = '1';
+    var end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10), suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1700;
+    (function tick(now) {
+      var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 4);
+      el.textContent = (end * e).toFixed(dec) + suf;
+      if (t < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+  /* live EEG-style trace above the chart (decorative, not real data) */
+  (function () {
+    var box = document.getElementById('eeg'); if (!box) return;
+    function wave(amp, f1, f2, ph) {
+      var d = '', n = 400;
+      for (var i = 0; i <= n; i++) {
+        var x = i / n, t = (x % 0.5) * 2 * Math.PI * 2; // two identical halves so the loop is seamless
+        var y = 32 + amp * (Math.sin(t * f1 + ph) * 0.6 + Math.sin(t * f2 + ph * 2) * 0.3 + Math.sin(t * (f1 + f2)) * 0.2);
+        d += (i ? 'L' : 'M') + (x * 1000).toFixed(1) + ' ' + y.toFixed(1);
+      }
+      return d;
+    }
+    box.innerHTML = '<svg viewBox="0 0 1000 64" preserveAspectRatio="none"><path d="' + wave(13, 5, 11, 0.4) + '" stroke="#7fd6ff"/><path d="' + wave(9, 8, 17, 1.7) + '" stroke="#ffc56e" stroke-opacity=".8"/><path d="' + wave(6, 13, 23, 2.9) + '" stroke="#d9c6ff" stroke-opacity=".55"/></svg>';
+  })();
+
+  if (!reduce && document.documentElement.classList.contains('js')) {
+    /* word-by-word headings */
+    function splitWords(node, st) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--i', st.i++); w.textContent = part; frag.appendChild(w);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1) {
+          if (c.classList.contains('memory-text')) { c.classList.add('w'); c.style.setProperty('--i', st.i++); }
+          else splitWords(c, st);
+        }
+      });
+    }
+    var heads = Array.prototype.slice.call(document.querySelectorAll('h1, .glass h2, .step h3'));
+    heads.forEach(function (h) {
+      Array.prototype.slice.call(h.children).forEach(function (l) { if (l.hasAttribute('lang')) splitWords(l, { i: 0 }); });
+      h.classList.add('sp');
+    });
+    var hero1 = document.querySelector('.hero h1');
+    if (hero1) {
+      hero1.style.setProperty('--base', '250ms'); hero1.classList.add('pending');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { hero1.classList.remove('pending'); }); });
+    }
+
+    /* reveal on scroll, staggered inside grids */
+    document.querySelectorAll('.grid4, .flow, .paths, .seats, .steps, .rules, .news, .faq, .pulse, .ladder').forEach(function (g) {
+      Array.prototype.slice.call(g.children).forEach(function (c, i) { if (!c.classList.contains('arrow')) c.classList.add('rv'); c.style.setProperty('--d', (i * 80) + 'ms'); });
+    });
+    var chart = document.getElementById('chart');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target; io.unobserve(el);
+          el.classList.remove('pending');
+          if (el.classList.contains('rv')) setTimeout(function () { el.style.removeProperty('--d'); }, 1400);
+          (el.hasAttribute('data-count') ? [el] : Array.prototype.slice.call(el.querySelectorAll('[data-count]'))).forEach(countUp);
+        });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      var below = function (el) { return el.getBoundingClientRect().top > innerHeight * 0.9; };
+      document.querySelectorAll('.rv').forEach(function (el) { if (below(el)) { el.classList.add('pending'); io.observe(el); } });
+      heads.forEach(function (h) { if (h !== hero1 && below(h)) { h.classList.add('pending'); io.observe(h); } });
+      if (chart && below(chart)) { chart.classList.add('pending'); io.observe(chart); }
+      document.querySelectorAll('.bignum[data-count]').forEach(function (el) { io.observe(el); });
+    }
+
+    /* 3D tilt on cards (mouse only) */
+    if (fine) document.querySelectorAll('.glow, .flow .node, .path').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        if (paused || el.classList.contains('pending')) return;
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.classList.add('tilting');
+        el.style.transform = 'perspective(900px) rotateX(' + (-y * 7).toFixed(2) + 'deg) rotateY(' + (x * 9).toFixed(2) + 'deg) translateY(-4px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; setTimeout(function () { el.classList.remove('tilting'); }, 200); });
+    });
+
+    /* soft light that follows the cursor */
+    var aura = document.querySelector('.aura');
+    if (fine && aura) addEventListener('pointermove', function (e) {
+      aura.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)'; aura.classList.add('on');
+    }, { passive: true });
+
+    /* scroll-driven: progress line, header, hero drift, marquee, stage rail */
+    var prog = document.querySelector('.progress'), top = document.querySelector('header.top'), heroCopy = document.querySelector('.hero .copy'),
+        bands = document.querySelectorAll('.band div'), rail = document.querySelector('.rail'), story = document.getElementById('story'),
+        steps = Array.prototype.slice.call(document.querySelectorAll('.step')), dots = rail ? rail.children : [], ticking = false;
+    function onScroll() {
+      ticking = false;
+      var y = window.scrollY || 0, max = document.documentElement.scrollHeight - innerHeight;
+      prog.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+      top.classList.toggle('scrolled', y > 40);
+      if (!paused) {
+        if (y < innerHeight * 1.2) { var k = Math.min(1, y / (innerHeight * 0.8)); heroCopy.style.transform = 'translate3d(0,' + (y * 0.18).toFixed(1) + 'px,0)'; heroCopy.style.opacity = (1 - k * 0.85).toFixed(3); }
+        for (var i = 0; i < bands.length; i++) { var r = bands[i].parentNode.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) bands[i].style.setProperty('--x', ((r.top - innerHeight) * 0.45).toFixed(1) + 'px'); }
+      }
+      var sr = story.getBoundingClientRect(), mid = innerHeight * 0.55, on = 0;
+      rail.classList.toggle('show', sr.top < mid && sr.bottom > mid);
+      for (var j = 0; j < steps.length; j++) if (steps[j].getBoundingClientRect().top <= mid) on = j;
+      for (var d = 0; d < dots.length; d++) dots[d].classList.toggle('on', d === on);
+    }
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
   }
 
   /* ---------- contributors from GitHub (works on the live site) ---------- */
@@ -846,6 +1089,7 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
     renderer.setClearColor(0x000000, 0);
     stage.appendChild(renderer.domElement);
     stage.querySelector('.fallback').style.opacity = '0.5';
+    app.classList.add('gl');
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(34, 1, 0.1, 50);
@@ -857,7 +1101,7 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
     var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
 
     var N = mobile ? 6500 : 12000;
-    var pos = [], stageA = [], randA = [];
+    var pos = [], stageA = [], randA = [], alt = [];
     var seeds = [[-0.3, -0.33, 0.12], [0.3, -0.33, 0.12]]; // entorhinal cortex, both sides
     function cortexPoint() {
       for (;;) {
@@ -891,42 +1135,77 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
       var q = i < N * 0.84 ? cortexPoint() : (i < N * 0.95 ? cerebellumPoint() : stemPoint());
       pos.push(q.p[0], q.p[1], q.p[2]); stageA.push(q.st); randA.push(rnd());
     }
+    // second shape: a small neural network the particles re-form into in "The idea" section
+    var netNodes = [], netLinks = [], layers = [4, 6, 6, 3];
+    layers.forEach(function (n, li) { var row = []; for (var a = 0; a < n; a++) row.push([-1.2 + li * 0.8, (a - (n - 1) / 2) * 0.3, (rnd() - 0.5) * 0.35]); netNodes.push(row); });
+    for (var li = 0; li < layers.length - 1; li++) netNodes[li].forEach(function (a) { netNodes[li + 1].forEach(function (b) { netLinks.push([a, b, 9]); }); });
+    var flat = [].concat.apply([], netNodes);
+    for (var i2 = 0; i2 < N; i2++) {
+      if (rnd() < 0.34) { var nd = flat[Math.floor(rnd() * flat.length)], rr2 = 0.075 * Math.cbrt(rnd()), u2 = rnd() * 2 - 1, t2 = rnd() * 6.283, s2 = Math.sqrt(1 - u2 * u2); alt.push(nd[0] + rr2 * s2 * Math.cos(t2), nd[1] + rr2 * u2, nd[2] + rr2 * s2 * Math.sin(t2)); }
+      else { var ed = netLinks[Math.floor(rnd() * netLinks.length)], tt = rnd(), jx = 0.012; alt.push(ed[0][0] + (ed[1][0] - ed[0][0]) * tt + (rnd() - 0.5) * jx, ed[0][1] + (ed[1][1] - ed[0][1]) * tt + (rnd() - 0.5) * jx, ed[0][2] + (ed[1][2] - ed[0][2]) * tt + (rnd() - 0.5) * jx); }
+    }
     var geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.setAttribute('aStage', new THREE.Float32BufferAttribute(stageA, 1));
     geo.setAttribute('aRand', new THREE.Float32BufferAttribute(randA, 1));
+    geo.setAttribute('aAlt', new THREE.Float32BufferAttribute(alt, 3));
 
     var uniforms = {
       uTime: { value: 0 }, uProgress: { value: 0 }, uPixel: { value: renderer.getPixelRatio() },
       uSize: { value: mobile ? 8.5 : 10.0 }, uMouse: { value: new THREE.Vector3(9, 9, 9) }, uMouseOn: { value: 0 },
+      uIntro: { value: paused ? 1 : 0 }, uMorph: { value: 0 }, uVel: { value: 0 }, uShock: { value: new THREE.Vector3(9, 9, 9) }, uShockT: { value: 1 },
       cA: { value: new THREE.Color('#7fd6ff') }, cB: { value: new THREE.Color('#ffc56e') }, cDim: { value: new THREE.Color('#9a7cc4') }
     };
     var vsh = [
-      'attribute float aStage; attribute float aRand;',
-      'uniform float uTime, uProgress, uPixel, uSize, uMouseOn; uniform vec3 uMouse;',
-      'varying float vFade; varying float vGlow; varying float vMix;',
+      'attribute float aStage; attribute float aRand; attribute vec3 aAlt;',
+      'uniform float uTime, uProgress, uPixel, uSize, uMouseOn, uIntro, uMorph, uVel, uShockT; uniform vec3 uMouse, uShock;',
+      'varying float vFade; varying float vGlow; varying float vMix; varying float vFront; varying float vLost; varying float vIn;',
       'void main(){',
-      '  vec3 p = position;',
-      '  float fade = 1.0 - smoothstep(uProgress*1.08 - 0.07, uProgress*1.08 + 0.01, aStage);',
-      '  if (uProgress < 0.001) fade = 0.0;',
+      // morph brain <-> network, each particle leaves at its own moment and swirls on the way
+      '  float m = smoothstep(0.0, 1.0, clamp(uMorph*1.7 - aRand*0.7, 0.0, 1.0));',
+      '  vec3 p = mix(position, aAlt, m);',
+      '  float mid = sin(m*3.14159);',
+      '  p += mid * 0.32 * vec3(sin(aRand*50.0 + uTime*1.3), cos(aRand*33.0 + uTime), sin(aRand*17.0 - uTime*0.8));',
+      // tau front
+      '  float thr = uProgress*1.08;',
+      '  float fade = 1.0 - smoothstep(thr - 0.07, thr + 0.01, aStage);',
+      '  float front = exp(-pow((aStage - thr)/0.04, 2.0));',
+      '  if (uProgress < 0.001) { fade = 0.0; front = 0.0; }',
+      '  fade *= 1.0 - m; front *= 1.0 - m;',
       '  p += normalize(p + 0.0001) * fade * (0.025 + 0.025*sin(uTime*0.7 + aRand*6.283));',
+      '  p += normalize(p + 0.0001) * front * 0.05 * (0.6 + 0.4*sin(uTime*5.0 + aRand*30.0));',
+      // some faded points drift away
+      '  float lost = step(0.62, aRand) * fade;',
+      '  float dr = fract(uTime*0.07 + aRand*7.0);',
+      '  p += lost * dr * vec3(sin(aRand*80.0)*0.22, 0.38, cos(aRand*60.0)*0.22);',
+      // scroll speed makes the whole cloud breathe out
+      '  p += normalize(p + 0.0001) * uVel * (0.10 + 0.16*sin(aRand*30.0 + uTime*3.0));',
+      // intro: particles fly in from far away on a spiral
+      '  float it = clamp(uIntro*1.55 - aRand*0.55, 0.0, 1.0); float ei = 1.0 - pow(1.0 - it, 3.0);',
+      '  vec3 from = normalize(vec3(sin(aRand*91.7), cos(aRand*57.3), sin(aRand*23.1 + 1.0))) * (2.2 + 3.5*aRand);',
+      '  float an = (1.0 - ei) * 3.2; float ca = cos(an), sa = sin(an);',
+      '  p = mix(from, p, ei); p = vec3(ca*p.x + sa*p.z, p.y, -sa*p.x + ca*p.z);',
       '  vec4 wp = modelMatrix * vec4(p, 1.0);',
-      '  float glow = uMouseOn * smoothstep(0.5, 0.0, distance(wp.xyz, uMouse));',
-      '  vFade = fade * (1.0 - glow*0.9); vGlow = glow; vMix = aRand;',
+      // click shockwave
+      '  float ds = distance(wp.xyz, uShock);',
+      '  float sw = exp(-pow((ds - uShockT*2.6)/0.14, 2.0)) * (1.0 - uShockT);',
+      '  wp.xyz += normalize(wp.xyz - uShock + 0.0001) * sw * 0.2;',
+      '  float glow = uMouseOn * smoothstep(0.5, 0.0, distance(wp.xyz, uMouse)) + sw*1.4;',
+      '  vFade = fade * (1.0 - min(glow, 1.0)*0.9); vGlow = glow; vMix = aRand; vFront = front; vLost = lost*dr; vIn = ei;',
       '  vec4 mv = viewMatrix * wp;',
       '  float tw = 0.78 + 0.22*sin(uTime*2.2 + aRand*40.0);',
-      '  gl_PointSize = uSize * uPixel * (1.0 - 0.2*vFade + 0.9*glow) * tw * (2.6 / -mv.z);',
+      '  gl_PointSize = uSize * uPixel * (1.0 - 0.2*vFade + 0.9*glow + 0.8*front) * tw * (2.6 / -mv.z);',
       '  gl_Position = projectionMatrix * mv;',
       '}'].join('\n');
     var fsh = [
       'uniform vec3 cA, cB, cDim;',
-      'varying float vFade; varying float vGlow; varying float vMix;',
+      'varying float vFade; varying float vGlow; varying float vMix; varying float vFront; varying float vLost; varying float vIn;',
       'void main(){',
       '  float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard;',
       '  float a = pow(1.0 - d*2.0, 1.3);',
       '  vec3 col = mix(cA, cB, smoothstep(0.35, 0.95, vMix));',
-      '  col = mix(col, cDim, vFade) + vGlow*vec3(1.0, 0.8, 0.45)*0.7;',
-      '  float alpha = a * (1.0 - 0.35*vFade + 0.4*vGlow);',
+      '  col = mix(col, cDim, vFade) + vGlow*vec3(1.0, 0.8, 0.45)*0.7 + vFront*vec3(1.0, 0.38, 0.16)*1.3;',
+      '  float alpha = a * (1.0 - 0.35*vFade + 0.4*vGlow + 0.5*vFront) * (1.0 - vLost) * (0.25 + 0.75*vIn);',
       '  gl_FragColor = vec4(col*alpha, alpha);',
       '}'].join('\n');
     var mat = new THREE.ShaderMaterial({ uniforms: uniforms, vertexShader: vsh, fragmentShader: fsh, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -945,7 +1224,7 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
     lgeo.setAttribute('aStage', new THREE.Float32BufferAttribute(ls, 1));
     var lmat = new THREE.ShaderMaterial({ uniforms: uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
       vertexShader: 'attribute float aStage; uniform float uProgress; varying float vF; void main(){ vF = (uProgress < 0.001) ? 0.0 : 1.0 - smoothstep(uProgress*1.08 - 0.07, uProgress*1.08 + 0.01, aStage); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-      fragmentShader: 'uniform vec3 cA; varying float vF; void main(){ float a = 0.22*(1.0 - vF) + 0.03; gl_FragColor = vec4(cA*a, a); }' });
+      fragmentShader: 'uniform vec3 cA; uniform float uMorph, uIntro; varying float vF; void main(){ float a = (0.22*(1.0 - vF) + 0.03) * (1.0 - smoothstep(0.0, 0.35, uMorph)) * smoothstep(0.75, 1.0, uIntro); gl_FragColor = vec4(cA*a, a); }' });
     group.add(new THREE.LineSegments(lgeo, lmat));
 
     var P = mobile ? 70 : 160, pp = new Float32Array(P * 3), pa2 = new Float32Array(P), pulses = [];
@@ -958,8 +1237,15 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
       fragmentShader: 'uniform vec3 cB; varying float vA; void main(){ float d = length(gl_PointCoord-0.5); if(d>0.5) discard; float a = pow(1.0-d*2.0, 2.5)*vA; gl_FragColor = vec4(mix(cB, vec3(1.0), 0.35)*a, a); }' });
     group.add(new THREE.Points(pgeo, pmat));
 
+    // distant dust for depth
+    var SN = mobile ? 260 : 700, sp = new Float32Array(SN * 3);
+    for (var q2 = 0; q2 < SN; q2++) { var su = rnd() * 2 - 1, sth = rnd() * 6.283, sr = 3 + rnd() * 7, ss = Math.sqrt(1 - su * su); sp[q2 * 3] = sr * ss * Math.cos(sth); sp[q2 * 3 + 1] = sr * su; sp[q2 * 3 + 2] = -2 - Math.abs(sr * ss * Math.sin(sth)); }
+    var sgeo = new THREE.BufferGeometry(); sgeo.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+    var dust = new THREE.Points(sgeo, new THREE.PointsMaterial({ color: 0xaab8ff, size: 0.035, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }));
+    scene.add(dust);
+
     // layout: where the brain sits for each section
-    var target = { prog: 0, x: 0, y: 0, s: 1, op: 1 }, cur = { prog: 0, x: 0, y: 0, s: 1, op: 1 };
+    var target = { prog: 0, x: 0, y: 0, s: 1, op: 1, morph: 0 }, cur = { prog: 0, x: 0, y: 0, s: 1, op: 1, morph: 0 };
     var W = 1, H = 1;
     function resize() {
       W = innerWidth; H = innerHeight; mobile = W < 700;
@@ -972,12 +1258,14 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
       for (var i = 0; i < sections.length; i++) { var r = sections[i].getBoundingClientRect(); if (r.top <= mid) active = sections[i]; }
       document.querySelectorAll('.step').forEach(function (s) { s.classList.toggle('on', s === active); });
       target.prog = parseFloat(active.dataset.brain) || 0;
+      var net = active.dataset.shape === 'net'; target.morph = net ? 1 : 0;
       var posn = active.dataset.pos, rtl = app.dir === 'rtl', side = rtl ? -1 : 1;
       var halfW = Math.tan(camera.fov * Math.PI / 360) * 4.4 * camera.aspect;
       if (mobile) { target.x = 0; target.y = posn === 'side' ? 0.35 : 0; target.s = 0.78; target.op = posn === 'side' ? 0.38 : 0.3; }
       else if (posn === 'side') { target.x = side * Math.min(halfW * 0.5, 1.45); target.y = 0; target.s = 1; target.op = 1; }
-      else if (posn === 'center') { target.x = 0; target.y = 0; target.s = 1.15; target.op = 0.45; }
+      else if (posn === 'center') { target.x = 0; target.y = 0; target.s = 1.15; target.op = 0.5; }
       else { target.x = side * Math.min(halfW * 0.55, 1.6); target.y = 0; target.s = 1.05; target.op = 0.55; }
+      if (mobile && net) { target.s = 0.42; target.op = 0.4; }
       if (paused) { for (var k in target) cur[k] = target[k]; render(0); }
     }
     var mouse = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3(), tilt = { x: 0, y: 0 };
@@ -990,7 +1278,13 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
       if (paused) render(0);
     }, { passive: true });
     addEventListener('pointerleave', function () { uniforms.uMouseOn.value = 0; });
-    addEventListener('scroll', layout, { passive: true });
+    var vel = 0, lastY = window.scrollY || 0;
+    addEventListener('scroll', function () { var y = window.scrollY || 0; vel = Math.min(1, vel + Math.abs(y - lastY) / 500); lastY = y; layout(); }, { passive: true });
+    addEventListener('pointerdown', function (e) {
+      if (paused) return;
+      mouse.set(e.clientX / W * 2 - 1, -(e.clientY / H) * 2 + 1); ray.setFromCamera(mouse, camera); plane.constant = -holder.position.z;
+      if (ray.ray.intersectPlane(plane, hit)) { uniforms.uShock.value.copy(hit); uniforms.uShockT.value = 0; }
+    }, { passive: true });
     addEventListener('resize', resize);
 
     var rotY = 1.05, last = performance.now();
@@ -1001,16 +1295,27 @@ footer .wrap { display: flex; flex-direction: column; gap: 8px; }
       holder.position.set(cur.x, cur.y, 0);
       holder.scale.setScalar(cur.s);
       renderer.domElement.style.opacity = cur.op;
-      if (!paused) rotY += dt * 0.12;
-      group.rotation.set(0.18 + tilt.x * (paused ? 0 : 1), rotY + tilt.y * (paused ? 0 : 1), 0);
+      uniforms.uMorph.value = cur.morph;
+      if (paused) { uniforms.uIntro.value = 1; uniforms.uShockT.value = 1; uniforms.uVel.value = 0; vel = 0; }
+      else {
+        rotY += dt * 0.12;
+        if (uniforms.uIntro.value < 1) uniforms.uIntro.value = Math.min(1, uniforms.uIntro.value + dt / 2.8);
+        if (uniforms.uShockT.value < 1) uniforms.uShockT.value = Math.min(1, uniforms.uShockT.value + dt / 1.4);
+        vel *= Math.pow(0.03, dt); uniforms.uVel.value += (vel - uniforms.uVel.value) * Math.min(1, dt * 7);
+        dust.rotation.y += dt * 0.01; dust.position.y = (window.scrollY || 0) * 0.0006;
+      }
+      // the network faces the reader and sways; the brain keeps turning
+      var rw = ((rotY + Math.PI) % (Math.PI * 2)) - Math.PI, mm = cur.morph, live = paused ? 0 : 1;
+      group.rotation.set((0.18 + tilt.x * live) * (1 - mm * 0.6), rw * (1 - mm) + mm * 0.3 * Math.sin(uniforms.uTime.value * 0.5) + tilt.y * live, 0);
       // signals stop where tau has spread
       for (var j = 0; j < P; j++) {
         var pu = pulses[j], ln = links[pu.l];
         pu.t += dt * pu.v;
         if (pu.t > 1) { pu.t = 0; pu.l = Math.floor(Math.random() * links.length); ln = links[pu.l]; }
-        var dead = cur.prog > 0.001 && ln[2] < cur.prog * 1.08;
+        var netOn = cur.morph > 0.5; if (netOn) ln = netLinks[pu.l % netLinks.length];
+        var dead = !netOn && cur.prog > 0.001 && ln[2] < cur.prog * 1.08;
         pp[j * 3] = ln[0][0] + (ln[1][0] - ln[0][0]) * pu.t; pp[j * 3 + 1] = ln[0][1] + (ln[1][1] - ln[0][1]) * pu.t; pp[j * 3 + 2] = ln[0][2] + (ln[1][2] - ln[0][2]) * pu.t;
-        pa2[j] = dead || paused ? 0 : Math.sin(pu.t * Math.PI);
+        pa2[j] = dead || paused || uniforms.uIntro.value < 0.95 ? 0 : Math.sin(pu.t * Math.PI) * Math.abs(cur.morph * 2 - 1);
       }
       pgeo.attributes.position.needsUpdate = true; pgeo.attributes.aA.needsUpdate = true;
       renderer.render(scene, camera);
