@@ -1,0 +1,332 @@
+{
+  "AD_vs_HC": {
+    "train_ds004504_test_brainlat": {
+      "logreg_spectral": {
+        "bal_acc": 0.693,
+        "auc": 0.704,
+        "sens": 0.886,
+        "spec": 0.5,
+        "acc": 0.701,
+        "brier": 0.223,
+        "log_loss": 0.667,
+        "auc_ci95": [
+          0.577,
+          0.829
+        ]
+      },
+      "logreg_all": {
+        "bal_acc": 0.492,
+        "auc": 0.483,
+        "sens": 0.829,
+        "spec": 0.156,
+        "acc": 0.507,
+        "brier": 0.323,
+        "log_loss": 0.944,
+        "auc_ci95": [
+          0.348,
+          0.624
+        ]
+      },
+      "boosting_all": {
+        "bal_acc": 0.418,
+        "auc": 0.297,
+        "sens": 0.743,
+        "spec": 0.094,
+        "acc": 0.433,
+        "brier": 0.396,
+        "log_loss": 1.166,
+        "auc_ci95": [
+          0.182,
+          0.434
+        ]
+      },
+      "ensemble": {
+        "bal_acc": 0.475,
+        "auc": 0.4,
+        "sens": 0.857,
+        "spec": 0.094,
+        "acc": 0.493,
+        "brier": 0.349,
+        "log_loss": 1.001,
+        "auc_ci95": [
+          0.272,
+          0.534
+        ]
+      }
+    },
+    "train_brainlat_test_ds004504": {
+      "logreg_spectral": {
+        "bal_acc": 0.758,
+        "auc": 0.88,
+        "sens": 0.722,
+        "spec": 0.793,
+        "acc": 0.754,
+        "brier": 0.147,
+        "log_loss": 0.463,
+        "auc_ci95": [
+          0.791,
+          0.952
+        ]
+      },
+      "logreg_all": {
+        "bal_acc": 0.592,
+        "auc": 0.634,
+        "sens": 0.667,
+        "spec": 0.517,
+        "acc": 0.6,
+        "brier": 0.29,
+        "log_loss": 0.896,
+        "auc_ci95": [
+          0.497,
+          0.767
+        ]
+      },
+      "boosting_all": {
+        "bal_acc": 0.644,
+        "auc": 0.702,
+        "sens": 0.667,
+        "spec": 0.621,
+        "acc": 0.646,
+        "brier": 0.259,
+        "log_loss": 0.839,
+        "auc_ci95": [
+          0.571,
+          0.826
+        ]
+      },
+      "ensemble": {
+        "bal_acc": 0.658,
+        "auc": 0.684,
+        "sens": 0.694,
+        "spec": 0.621,
+        "acc": 0.662,
+        "brier": 0.266,
+        "log_loss": 0.822,
+        "auc_ci95": [
+          0.55,
+          0.81
+        ]
+      }
+    }
+  },
+  "FTD_vs_HC": {
+    "train_ds004504_test_brainlat": {
+      "logreg_spectral": {
+        "bal_acc": 0.403,
+        "auc": 0.408,
+        "sens": 0.368,
+        "spec": 0.438,
+        "acc": 0.412,
+        "brier": 0.352,
+        "log_loss": 0.974,
+        "auc_ci95": [
+          0.242,
+          0.574
+        ]
+      },
+      "logreg_all": {
+        "bal_acc": 0.324,
+        "auc": 0.245,
+        "sens": 0.211,
+        "spec": 0.438,
+        "acc": 0.353,
+        "brier": 0.416,
+        "log_loss": 1.121,
+        "auc_ci95": [
+          0.113,
+          0.391
+        ]
+      },
+      "boosting_all": {
+        "bal_acc": 0.141,
+        "auc": 0.09,
+        "sens": 0.158,
+        "spec": 0.125,
+        "acc": 0.137,
+        "brier": 0.58,
+        "log_loss": 1.626,
+        "auc_ci95": [
+          0.016,
+          0.186
+        ]
+      },
+      "ensemble": {
+        "bal_acc": 0.162,
+        "auc": 0.128,
+        "sens": 0.105,
+        "spec": 0.219,
+        "acc": 0.176,
+        "brier": 0.481,
+        "log_loss": 1.262,
+        "auc_ci95": [
+          0.041,
+          0.234
+        ]
+      }
+    },
+    "train_brainlat_test_ds004504": {
+      "logreg_spectral": {
+        "bal_acc": 0.518,
+        "auc": 0.517,
+        "sens": 0.174,
+        "spec": 0.862,
+        "acc": 0.558,
+        "brier": 0.294,
+        "log_loss": 0.875,
+        "auc_ci95": [
+          0.352,
+          0.675
+        ]
+      },
+      "logreg_all": {
+        "bal_acc": 0.524,
+        "auc": 0.501,
+        "sens": 0.565,
+        "spec": 0.483,
+        "acc": 0.519,
+        "brier": 0.373,
+        "log_loss": 1.265,
+        "auc_ci95": [
+          0.331,
+          0.667
+        ]
+      },
+      "boosting_all": {
+        "bal_acc": 0.415,
+        "auc": 0.43,
+        "sens": 0.348,
+        "spec": 0.483,
+        "acc": 0.423,
+        "brier": 0.417,
+        "log_loss": 1.618,
+        "auc_ci95": [
+          0.264,
+          0.586
+        ]
+      },
+      "ensemble": {
+        "bal_acc": 0.468,
+        "auc": 0.463,
+        "sens": 0.522,
+        "spec": 0.414,
+        "acc": 0.462,
+        "brier": 0.385,
+        "log_loss": 1.331,
+        "auc_ci95": [
+          0.295,
+          0.624
+        ]
+      }
+    }
+  },
+  "AD_vs_FTD": {
+    "train_ds004504_test_brainlat": {
+      "logreg_spectral": {
+        "bal_acc": 0.572,
+        "auc": 0.577,
+        "sens": 0.829,
+        "spec": 0.316,
+        "acc": 0.648,
+        "brier": 0.243,
+        "log_loss": 0.707,
+        "auc_ci95": [
+          0.4,
+          0.738
+        ]
+      },
+      "logreg_all": {
+        "bal_acc": 0.577,
+        "auc": 0.564,
+        "sens": 0.943,
+        "spec": 0.211,
+        "acc": 0.685,
+        "brier": 0.237,
+        "log_loss": 0.684,
+        "auc_ci95": [
+          0.394,
+          0.725
+        ]
+      },
+      "boosting_all": {
+        "bal_acc": 0.512,
+        "auc": 0.567,
+        "sens": 0.971,
+        "spec": 0.053,
+        "acc": 0.648,
+        "brier": 0.258,
+        "log_loss": 0.8,
+        "auc_ci95": [
+          0.392,
+          0.74
+        ]
+      },
+      "ensemble": {
+        "bal_acc": 0.55,
+        "auc": 0.591,
+        "sens": 0.943,
+        "spec": 0.158,
+        "acc": 0.667,
+        "brier": 0.238,
+        "log_loss": 0.698,
+        "auc_ci95": [
+          0.415,
+          0.761
+        ]
+      }
+    },
+    "train_brainlat_test_ds004504": {
+      "logreg_spectral": {
+        "bal_acc": 0.418,
+        "auc": 0.431,
+        "sens": 0.75,
+        "spec": 0.087,
+        "acc": 0.492,
+        "brier": 0.313,
+        "log_loss": 0.878,
+        "auc_ci95": [
+          0.279,
+          0.573
+        ]
+      },
+      "logreg_all": {
+        "bal_acc": 0.518,
+        "auc": 0.563,
+        "sens": 0.861,
+        "spec": 0.174,
+        "acc": 0.593,
+        "brier": 0.289,
+        "log_loss": 0.884,
+        "auc_ci95": [
+          0.406,
+          0.707
+        ]
+      },
+      "boosting_all": {
+        "bal_acc": 0.516,
+        "auc": 0.508,
+        "sens": 0.944,
+        "spec": 0.087,
+        "acc": 0.61,
+        "brier": 0.305,
+        "log_loss": 0.963,
+        "auc_ci95": [
+          0.35,
+          0.656
+        ]
+      },
+      "ensemble": {
+        "bal_acc": 0.551,
+        "auc": 0.529,
+        "sens": 0.972,
+        "spec": 0.13,
+        "acc": 0.644,
+        "brier": 0.287,
+        "log_loss": 0.859,
+        "auc_ci95": [
+          0.366,
+          0.672
+        ]
+      }
+    }
+  }
+}
