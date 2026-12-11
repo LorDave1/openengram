@@ -1,0 +1,230 @@
+{
+  "AD_vs_HC": {
+    "ds004504": {
+      "abs_power": {
+        "bal_acc": 0.828,
+        "auc": 0.901,
+        "n_features": 95
+      },
+      "rel_power_ratios_peak": {
+        "bal_acc": 0.812,
+        "auc": 0.875,
+        "n_features": 152
+      },
+      "spectral_entropy": {
+        "bal_acc": 0.713,
+        "auc": 0.826,
+        "n_features": 19
+      },
+      "aperiodic_slope": {
+        "bal_acc": 0.67,
+        "auc": 0.759,
+        "n_features": 19
+      },
+      "hjorth": {
+        "bal_acc": 0.709,
+        "auc": 0.776,
+        "n_features": 38
+      },
+      "coherence": {
+        "bal_acc": 0.776,
+        "auc": 0.845,
+        "n_features": 342
+      },
+      "wpli": {
+        "bal_acc": 0.688,
+        "auc": 0.845,
+        "n_features": 342
+      }
+    },
+    "brainlat": {
+      "abs_power": {
+        "bal_acc": 0.981,
+        "auc": 1.0,
+        "n_features": 95
+      },
+      "rel_power_ratios_peak": {
+        "bal_acc": 0.628,
+        "auc": 0.662,
+        "n_features": 152
+      },
+      "spectral_entropy": {
+        "bal_acc": 0.435,
+        "auc": 0.387,
+        "n_features": 19
+      },
+      "aperiodic_slope": {
+        "bal_acc": 0.537,
+        "auc": 0.533,
+        "n_features": 19
+      },
+      "hjorth": {
+        "bal_acc": 0.55,
+        "auc": 0.551,
+        "n_features": 38
+      },
+      "coherence": {
+        "bal_acc": 0.575,
+        "auc": 0.563,
+        "n_features": 342
+      },
+      "wpli": {
+        "bal_acc": 0.47,
+        "auc": 0.556,
+        "n_features": 342
+      }
+    }
+  },
+  "FTD_vs_HC": {
+    "ds004504": {
+      "abs_power": {
+        "bal_acc": 0.794,
+        "auc": 0.837,
+        "n_features": 95
+      },
+      "rel_power_ratios_peak": {
+        "bal_acc": 0.711,
+        "auc": 0.81,
+        "n_features": 152
+      },
+      "spectral_entropy": {
+        "bal_acc": 0.468,
+        "auc": 0.491,
+        "n_features": 19
+      },
+      "aperiodic_slope": {
+        "bal_acc": 0.577,
+        "auc": 0.593,
+        "n_features": 19
+      },
+      "hjorth": {
+        "bal_acc": 0.642,
+        "auc": 0.688,
+        "n_features": 38
+      },
+      "coherence": {
+        "bal_acc": 0.689,
+        "auc": 0.737,
+        "n_features": 342
+      },
+      "wpli": {
+        "bal_acc": 0.727,
+        "auc": 0.782,
+        "n_features": 342
+      }
+    },
+    "brainlat": {
+      "abs_power": {
+        "bal_acc": 0.984,
+        "auc": 1.0,
+        "n_features": 95
+      },
+      "rel_power_ratios_peak": {
+        "bal_acc": 0.472,
+        "auc": 0.401,
+        "n_features": 152
+      },
+      "spectral_entropy": {
+        "bal_acc": 0.417,
+        "auc": 0.218,
+        "n_features": 19
+      },
+      "aperiodic_slope": {
+        "bal_acc": 0.476,
+        "auc": 0.361,
+        "n_features": 19
+      },
+      "hjorth": {
+        "bal_acc": 0.416,
+        "auc": 0.336,
+        "n_features": 38
+      },
+      "coherence": {
+        "bal_acc": 0.544,
+        "auc": 0.602,
+        "n_features": 342
+      },
+      "wpli": {
+        "bal_acc": 0.505,
+        "auc": 0.534,
+        "n_features": 342
+      }
+    }
+  },
+  "AD_vs_FTD": {
+    "ds004504": {
+      "abs_power": {
+        "bal_acc": 0.587,
+        "auc": 0.609,
+        "n_features": 95
+      },
+      "rel_power_ratios_peak": {
+        "bal_acc": 0.588,
+        "auc": 0.619,
+        "n_features": 152
+      },
+      "spectral_entropy": {
+        "bal_acc": 0.557,
+        "auc": 0.626,
+        "n_features": 19
+      },
+      "aperiodic_slope": {
+        "bal_acc": 0.561,
+        "auc": 0.563,
+        "n_features": 19
+      },
+      "hjorth": {
+        "bal_acc": 0.53,
+        "auc": 0.56,
+        "n_features": 38
+      },
+      "coherence": {
+        "bal_acc": 0.568,
+        "auc": 0.61,
+        "n_features": 342
+      },
+      "wpli": {
+        "bal_acc": 0.475,
+        "auc": 0.513,
+        "n_features": 342
+      }
+    },
+    "brainlat": {
+      "abs_power": {
+        "bal_acc": 0.582,
+        "auc": 0.647,
+        "n_features": 95
+      },
+      "rel_power_ratios_peak": {
+        "bal_acc": 0.506,
+        "auc": 0.555,
+        "n_features": 152
+      },
+      "spectral_entropy": {
+        "bal_acc": 0.474,
+        "auc": 0.474,
+        "n_features": 19
+      },
+      "aperiodic_slope": {
+        "bal_acc": 0.566,
+        "auc": 0.614,
+        "n_features": 19
+      },
+      "hjorth": {
+        "bal_acc": 0.496,
+        "auc": 0.566,
+        "n_features": 38
+      },
+      "coherence": {
+        "bal_acc": 0.545,
+        "auc": 0.562,
+        "n_features": 342
+      },
+      "wpli": {
+        "bal_acc": 0.497,
+        "auc": 0.488,
+        "n_features": 342
+      }
+    }
+  }
+}

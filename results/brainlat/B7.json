@@ -1,0 +1,144 @@
+{
+  "athens_vs_brainlat": {
+    "logreg_spectral": {
+      "bal_acc": [
+        0.674,
+        0.032
+      ],
+      "auc": [
+        0.743,
+        0.034
+      ],
+      "sens": [
+        0.779,
+        0.035
+      ],
+      "spec": [
+        0.569,
+        0.036
+      ],
+      "acc": [
+        0.669,
+        0.032
+      ],
+      "brier": [
+        0.207,
+        0.015
+      ],
+      "log_loss": [
+        0.598,
+        0.041
+      ],
+      "auc_ci95": [
+        0.628,
+        0.87
+      ]
+    },
+    "logreg_all": {
+      "bal_acc": [
+        0.938,
+        0.007
+      ],
+      "auc": [
+        0.977,
+        0.007
+      ],
+      "sens": [
+        0.952,
+        0.017
+      ],
+      "spec": [
+        0.925,
+        0.015
+      ],
+      "acc": [
+        0.938,
+        0.007
+      ],
+      "brier": [
+        0.051,
+        0.005
+      ],
+      "log_loss": [
+        0.192,
+        0.032
+      ],
+      "auc_ci95": [
+        0.948,
+        1.0
+      ]
+    },
+    "note": "features z-scored per dataset, so athens_vs_brainlat measures what is left after removing each dataset's mean and spread"
+  },
+  "argentina_vs_chile": {
+    "logreg_spectral": {
+      "bal_acc": [
+        0.698,
+        0.041
+      ],
+      "auc": [
+        0.834,
+        0.04
+      ],
+      "sens": [
+        0.874,
+        0.042
+      ],
+      "spec": [
+        0.523,
+        0.075
+      ],
+      "acc": [
+        0.731,
+        0.037
+      ],
+      "brier": [
+        0.165,
+        0.013
+      ],
+      "log_loss": [
+        0.499,
+        0.036
+      ],
+      "auc_ci95": [
+        0.7,
+        0.964
+      ]
+    },
+    "logreg_all": {
+      "bal_acc": [
+        0.74,
+        0.039
+      ],
+      "auc": [
+        0.792,
+        0.079
+      ],
+      "sens": [
+        0.895,
+        0.0
+      ],
+      "spec": [
+        0.585,
+        0.078
+      ],
+      "acc": [
+        0.769,
+        0.032
+      ],
+      "brier": [
+        0.183,
+        0.03
+      ],
+      "log_loss": [
+        0.564,
+        0.092
+      ],
+      "auc_ci95": [
+        0.652,
+        0.96
+      ]
+    },
+    "note": "features z-scored per dataset, so athens_vs_brainlat measures what is left after removing each dataset's mean and spread"
+  }
+}

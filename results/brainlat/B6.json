@@ -1,0 +1,146 @@
+{
+  "AD_vs_HC": {
+    "n_perm": 200,
+    "repeats": 3,
+    "logreg_spectral": {
+      "bal_acc": {
+        "observed": 0.619,
+        "null_mean": 0.497,
+        "null_2.5_97.5": [
+          0.37,
+          0.644
+        ],
+        "p_greater": 0.06,
+        "p_less": 0.945
+      },
+      "auc": {
+        "observed": 0.65,
+        "null_mean": 0.497,
+        "null_2.5_97.5": [
+          0.347,
+          0.683
+        ],
+        "p_greater": 0.06,
+        "p_less": 0.945
+      }
+    },
+    "logreg_all": {
+      "bal_acc": {
+        "observed": 1.0,
+        "null_mean": 0.496,
+        "null_2.5_97.5": [
+          0.379,
+          0.625
+        ],
+        "p_greater": 0.005,
+        "p_less": 1.0
+      },
+      "auc": {
+        "observed": 1.0,
+        "null_mean": 0.492,
+        "null_2.5_97.5": [
+          0.34,
+          0.654
+        ],
+        "p_greater": 0.005,
+        "p_less": 1.0
+      }
+    }
+  },
+  "FTD_vs_HC": {
+    "n_perm": 200,
+    "repeats": 3,
+    "logreg_spectral": {
+      "bal_acc": {
+        "observed": 0.482,
+        "null_mean": 0.499,
+        "null_2.5_97.5": [
+          0.365,
+          0.622
+        ],
+        "p_greater": 0.582,
+        "p_less": 0.423
+      },
+      "auc": {
+        "observed": 0.39,
+        "null_mean": 0.501,
+        "null_2.5_97.5": [
+          0.289,
+          0.696
+        ],
+        "p_greater": 0.846,
+        "p_less": 0.159
+      }
+    },
+    "logreg_all": {
+      "bal_acc": {
+        "observed": 0.995,
+        "null_mean": 0.494,
+        "null_2.5_97.5": [
+          0.377,
+          0.639
+        ],
+        "p_greater": 0.005,
+        "p_less": 1.0
+      },
+      "auc": {
+        "observed": 1.0,
+        "null_mean": 0.493,
+        "null_2.5_97.5": [
+          0.282,
+          0.66
+        ],
+        "p_greater": 0.005,
+        "p_less": 1.0
+      }
+    }
+  },
+  "AD_vs_FTD": {
+    "n_perm": 200,
+    "repeats": 3,
+    "logreg_spectral": {
+      "bal_acc": {
+        "observed": 0.503,
+        "null_mean": 0.502,
+        "null_2.5_97.5": [
+          0.381,
+          0.622
+        ],
+        "p_greater": 0.502,
+        "p_less": 0.502
+      },
+      "auc": {
+        "observed": 0.552,
+        "null_mean": 0.502,
+        "null_2.5_97.5": [
+          0.319,
+          0.699
+        ],
+        "p_greater": 0.343,
+        "p_less": 0.662
+      }
+    },
+    "logreg_all": {
+      "bal_acc": {
+        "observed": 0.531,
+        "null_mean": 0.499,
+        "null_2.5_97.5": [
+          0.363,
+          0.634
+        ],
+        "p_greater": 0.323,
+        "p_less": 0.682
+      },
+      "auc": {
+        "observed": 0.542,
+        "null_mean": 0.5,
+        "null_2.5_97.5": [
+          0.295,
+          0.726
+        ],
+        "p_greater": 0.333,
+        "p_less": 0.677
+      }
+    }
+  }
+}

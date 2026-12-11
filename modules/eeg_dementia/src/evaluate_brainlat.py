@@ -23,6 +23,11 @@ Parts (one JSON each in results/brainlat/, overwritten on every run):
   B5      paired comparison with fixed linear models, 20 repeats, same folds (pooled - alone)
   B6      permutation test within BrainLat (shuffled diagnoses)
   B7      site check: can the EEG tell which site a healthy person was recorded at?
+  B8      which feature families separate the groups inside BrainLat (logistic regression on one
+          family at a time, 5-fold x 5 repeats). In BrainLat the patients' files are a different
+          processing version ("rs-HEP") from the controls' ("rs"); a family that separates patients
+          from controls almost perfectly, while not doing so in ds004504, is picking up that
+          difference rather than the disease.
 """
 import argparse
 import json
@@ -101,33 +106,20 @@ def relabel(res, task):
 
 
 def demographics(root, full):
-    out = {"people": full.groupby(["site", "group"]).subject.nunique().unstack(fill_value=0).to_dict("index")}
-    rows = []
-    for g, gd in GROUP_DIRS.items():
-        f = next((root / "brainlat" / gd).glob("Demographics_*.csv"), None)
-        if f is None:
-            continue
-        d = pd.read_csv(f)
-        cols = {c.lower(): c for c in d.columns}
-        out.setdefault("columns", {})[gd] = list(d.columns)
-        age = next((cols[c] for c in cols if c in ("age", "edad") or c.startswith("age")), None)
-        sex = next((cols[c] for c in cols if c in ("sex", "gender", "sexo") or c.startswith(("sex", "gender"))), None)
-        if age is None:
-            continue
-        rows.append(pd.DataFrame({"g": g, "age": pd.to_numeric(d[age], errors="coerce"),
-                                  "male": d[sex].astype(str).str.strip().str[0].str.upper().isin(["M", "1", "H"])
-                                  if sex else np.nan}))
-    if not rows:
-        out["note"] = "no age column found in the Demographics CSVs; see 'columns'"
-        return out
-    p = pd.concat(rows, ignore_index=True).dropna(subset=["age"])
-    out["age_by_group"] = p.groupby("g").age.agg(["count", "mean", "std", "min", "max"]).round(1).to_dict("index")
-    out["male_share_by_group"] = p.groupby("g").male.mean().round(2).to_dict()
-    out["note_ids"] = "Demographics CSVs are per group and not matched to EEG files by ID here; the baseline uses all rows."
+    """BrainLat Demographics CSVs (columns: path, id EEG, diagnosis, sex 0/1, Age, years_education),
+    matched by ID to the people whose EEG was usable."""
+    out = {"people_with_usable_eeg": full.groupby(["site", "group"]).subject.nunique().unstack(fill_value=0).to_dict("index")}
+    d = pd.concat([pd.read_csv(next((root / "brainlat" / gd).glob("Demographics_*.csv"))).assign(g=g)
+                   for g, gd in GROUP_DIRS.items()], ignore_index=True)
+    have = set(full.loc[full.dataset == "brainlat", "subject"].str.replace("brainlat_", "", regex=False))
+    d = d[d["id EEG"].isin(have)].reset_index(drop=True)
+    out["n_matched"] = int(len(d))
+    out["by_group"] = d.groupby("g").agg(n=("Age", "size"), age_mean=("Age", "mean"), age_sd=("Age", "std"),
+                                         sex1_share=("sex", "mean"), education_years=("years_education", "mean")).round(1).to_dict("index")
     base = {}
     for task, (pos, neg) in TASKS.items():
-        q = p[p.g.isin([pos, neg])].reset_index(drop=True)
-        X = np.c_[q.age.to_numpy(float), q.male.astype(float).fillna(0.5).to_numpy()]
+        q = d[d.g.isin([pos, neg])].reset_index(drop=True)
+        X = q[["Age", "sex"]].to_numpy(float)
         y = (q.g == pos).astype(int).to_numpy()
         plist = []
         for rep in range(10):
@@ -166,7 +158,32 @@ def site_check(full, repeats=5):
     return out
 
 
-PARTS = ["demog", "B1", "B2", "B3", "B4", "B5", "B6", "B7"]
+FAMILIES = {"abs_power": ("abs_",), "rel_power_ratios_peak": ("rel_", "theta_alpha", "slow_fast", "peak_freq"),
+            "spectral_entropy": ("spec_entropy",), "aperiodic_slope": ("aperiodic_slope",),
+            "hjorth": ("hjorth_",), "coherence": ("coh_",), "wpli": ("wpli_",)}
+
+
+def family_check(full, repeats=5):
+    out = {}
+    for task in TASKS:
+        D = TaskData(full, task)
+        out[task] = {}
+        for ds in DATASETS:
+            rows = D.rows(ds)
+            res = {}
+            for fam, pre in FAMILIES.items():
+                cols = np.array([c.startswith(pre) for c in D.feat])
+                D2 = TaskData.__new__(TaskData)
+                D2.__dict__.update(D.__dict__)
+                D2.spec = cols  # "logreg_spectral" then uses exactly this family
+                r, ymap = E.fixed_cv(D2, rows, ["logreg_spectral"], repeats)
+                m = E.summarize(r["logreg_spectral"], ymap)
+                res[fam] = {"bal_acc": m["bal_acc"][0], "auc": m["auc"][0], "n_features": int(cols.sum())}
+            out[task][ds] = res
+    return out
+
+
+PARTS = ["demog", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8"]
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
@@ -175,12 +192,19 @@ if __name__ == "__main__":
     ap.add_argument("--only", nargs="*", default=PARTS, choices=PARTS)
     ap.add_argument("--tasks", nargs="*", default=list(TASKS), choices=list(TASKS))
     ap.add_argument("--n-perm", type=int, default=200)
+    ap.add_argument("--linear-only", action="store_true",
+                    help="nested CV chooses between the two logistic regressions only (no boosting). "
+                         "Boosting takes ~6 min per fit on 4 cloud cores, so the full grid did not fit in a session.")
     a = ap.parse_args()
+    if a.linear_only:
+        E.MODEL_NAMES = ["logreg_spectral", "logreg_all"]
+        _models = E.models
+        E.models = lambda: {k: v for k, v in _models().items() if k in E.MODEL_NAMES}
     a.outdir.mkdir(parents=True, exist_ok=True)
 
     def save(part, val):  # merge per task, so running one --tasks at a time keeps the others
         f = a.outdir / f"{part}.json"
-        old = json.loads(f.read_text()) if f.exists() and part not in ("demog", "B7") else {}
+        old = json.loads(f.read_text()) if f.exists() and part not in ("demog", "B7", "B8") else {}
         old.update(val)
         f.write_text(json.dumps(old, indent=2, default=str))
         print(part, "saved", flush=True)
@@ -190,6 +214,8 @@ if __name__ == "__main__":
         save("demog", demographics(a.data, full))
     if "B7" in a.only:
         save("B7", site_check(full))
+    if "B8" in a.only:
+        save("B8", family_check(full))
     res = {p: {} for p in PARTS}
     for task in a.tasks:
         D = TaskData(full, task)

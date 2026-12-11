@@ -162,6 +162,12 @@ def jobs_brainlat(root):
     for gdir, g in BRAINLAT_GROUPS.items():
         for f in sorted((root / gdir).glob("*/sub-*/eeg/*.set")):
             site, sid = f.parts[-4], f.parts[-3]
+            try:
+                mne.io.read_raw_eeglab(f, preload=False, verbose="error")
+            except FileNotFoundError:
+                # 14 Chilean controls: only the .set header is on Synapse, no .fdt (checked 2026-12-11)
+                print("skip, no signal data on Synapse:", f.name, flush=True)
+                continue
             yield ("brainlat", sid, g, f, None, f"brainlat_{site}")
 
 

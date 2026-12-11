@@ -197,6 +197,93 @@ make eeg-ds005048              # several hours on 4 cores; parts can run in para
 ```
 Raw numbers: `results/ds005048/*.json`, one file per part, rewritten on every run.
 
+## Extra dataset test: BrainLat (Argentina + Chile) — AD vs FTD does not improve; not used for training
+
+**Why this dataset.** AD vs FTD is at chance on ds004504 and the bottleneck is people, above all
+FTD (23). BrainLat (Prado et al. 2023, *Scientific Data*, doi:10.1038/s41597-023-02806-8;
+Synapse syn51549340, **CC0**) has resting-state, **eyes-closed** EEG of AD, behavioural-variant
+FTD and healthy people from two new sites. EEG needs no access request, only a free Synapse
+account (`scripts/download_brainlat.py`). It was the only openly downloadable dataset with FTD
+that we found (survey in issue #19 and `DATA.md`).
+
+**What we actually got.** 100 recordings are listed (35 AD, 19 FTD, 46 healthy), but for
+14 Chilean healthy people only the EEGLAB header is on Synapse, without the signal file
+(checked 2026-12-11). Usable: **35 AD, 19 FTD, 32 healthy** (Argentina 16/13/19, Chile 19/6/13).
+128-channel Biosemi, 512 Hz, already average-referenced and band-passed 0.5–40 Hz by the
+authors, 1–10 min per person.
+
+**Harmonization** (`features_harmonized.py --hf 40`). The 128 channels are projected onto the 19
+10-20 positions with spherical-spline interpolation (MNE `interpolate_to`); then the same steps
+as ds004504 (average reference, 1–40 Hz, 250 Hz, v2 features on 4 s windows). Because BrainLat
+stops at 40 Hz, ds004504 was recomputed with the same 40 Hz edge for these tests. Each feature is
+z-scored within its own dataset over all its people (no labels used).
+
+**Model choice.** Nested CV here chooses between the two logistic regressions only
+(`--linear-only`). Gradient boosting took about 6 minutes per fit on the 4 cloud cores, which
+made the full grid impractical; in earlier rounds boosting never helped AD vs FTD.
+
+### A data problem: patients and controls were processed differently
+
+In BrainLat the patients' files are a different processing version (`s6_*_rs-HEP_eeg.set`) from
+the controls' (`s6_*_rs_eeg.set`), and their **absolute power is about 16 times higher, with almost no
+overlap** between groups at either site (mean log10 alpha power: AD 5.3–5.4, FTD 5.3, healthy
+4.1). A difference this large and this clean is not plausible as biology; it looks like a
+scaling difference between the two file versions. As a result:
+
+- Inside BrainLat, **patient vs healthy is meaningless**: the all-features model reaches 100%
+  (also when trained in Argentina and tested in Chile), and absolute power alone gives AUC 1.0
+  (`B8.json`). Scale-free features (relative power, ratios) reach only AUC 0.66 (AD) and 0.40 (FTD).
+- **AD vs FTD is not affected**: both patient groups have the same file version.
+- Patient-vs-healthy numbers involving BrainLat below are reported for completeness only.
+
+### Results (balanced accuracy; AUC [95% CI]; nested CV 5 folds × 3 repeats unless stated)
+
+| Question | AD vs FTD | AD vs healthy | FTD vs healthy |
+|---|---|---|---|
+| ds004504 alone (same 40 Hz pipeline, linear models) | 56.5% ± 7.5; 0.60 [0.48–0.78] | 84.1%; 0.90 | 71.4%; 0.83 |
+| ds004504, **+ all BrainLat people in every training fold** | **59.3% ± 2.8; 0.64 [0.51–0.82]** | 78.4%; 0.86 | 71.2%; 0.75 |
+| Within BrainLat, nested CV | 52.6%; 0.52 [0.35–0.67] | (100%, artifact) | (99.5%, artifact) |
+| Within BrainLat, + ds004504 in training | 52.1%; 0.51 | (artifact) | (artifact) |
+| Train ds004504 → test BrainLat, spectral model | 57.2%; 0.58 [0.40–0.74] | 69.3%; 0.70 [0.58–0.83] | 40.3%; 0.41 |
+| Train BrainLat → test ds004504, spectral model | 41.8%; 0.43 [0.28–0.57] | 75.8%; **0.88 [0.79–0.95]** | 51.8%; 0.52 |
+| Train Argentina → test Chile (BrainLat), spectral | 53.9%; 0.57 | (artifact) | (artifact) |
+| Age + sex only, BrainLat | **68.5%; 0.71** | 57.5%; 0.69 | 52.6%; 0.58 |
+
+**Paired comparison, AD vs FTD on ds004504** (`B5.json`; same folds with and without BrainLat
+in training, fixed models, 20 repeats): the all-features logistic regression gains **+6.1 points**
+balanced accuracy (± 3.1 across repeats; 56.6% → 62.7%), AUC +0.04 (0.62 → 0.67), Brier
+0.257 → 0.233. The spectral-only model loses 1.6 points (59.2% → 57.6%). Tested on BrainLat
+instead, pooling changes nothing (−3 to +1.5 points).
+
+**Permutation test, AD vs FTD within BrainLat** (`B6.json`, 200 label shuffles across people):
+observed balanced accuracy 50–53%, shuffled runs 36–63% (95% range), p = 0.32–0.50. No signal
+detectable inside BrainLat.
+
+**Site check** (`B7.json`, healthy people only, label = site): even after per-dataset z-scoring,
+the all-features model tells Athens from BrainLat at AUC 0.98, and Argentina from Chile at 0.79.
+
+### What this means
+
+- **AD vs FTD:** adding 54 BrainLat patients (19 FTD) moves ds004504 from 56.5% to 59.3%
+  balanced accuracy in the nested test (AUC 0.60 → 0.64), and the fixed all-features model gains
+  about 6 points in the paired test, while the spectral model does not gain. The intervals
+  overlap almost completely, so this is at most a **small gain, not a clear one**, and the result
+  is still around 60%, far from useful. Inside BrainLat, EEG does not separate AD from FTD at all (52.6%), while age
+  and sex alone reach 68.5% there (the AD group is 7 years older). Nothing transfers between
+  sites for AD vs FTD.
+- **AD vs healthy:** the simple spectral model trained only on BrainLat AD patients and controls
+  scores AUC 0.88 on Athens, despite the scaling problem (spectral features are scale-free), so
+  the classic slowing signal does carry across continents. Pooling still makes ds004504 slightly
+  worse, as with ds005048.
+- **Decision:** BrainLat is **not added to training**. Code and results stay so anyone can
+  re-check; the scaling difference is worth reporting to the dataset authors, and the 14 missing
+  signal files too.
+- The honest conclusion from three external datasets: separating AD from FTD with 19-channel
+  resting EEG features is not something more of the same kind of data has fixed so far.
+
+Raw numbers: `results/brainlat/*.json` (parts described at the top of `evaluate_brainlat.py`).
+Reproduce: `make data-brainlat eeg-features-brainlat eeg-brainlat` (needs a free Synapse account).
+
 ## Replication of the Curtin 2026 benchmark (AD vs FTD 78%?)
 
 A 2026 paper from Curtin University (Wang et al., arXiv:2609.22092) used this same dataset and
