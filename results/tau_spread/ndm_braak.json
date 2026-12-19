@@ -1,0 +1,55 @@
+{
+  "connectome": "ENIGMA Toolbox HCP group-average structural connectivity, Desikan-Killiany 68 cortical + 14 subcortical (BSD-3)",
+  "model": "Network diffusion model, x(t)=expm(-L t) x0, normalised Laplacian",
+  "seed": "bilateral entorhinal cortex",
+  "arrival_threshold_frac": 0.5,
+  "n_regions_scored": 72,
+  "spearman_rho_entorhinal_seed": 0.6511200947036718,
+  "spearman_rho_by_threshold": {
+    "0.2": 0.633410488583661,
+    "0.3": 0.6518322221367963,
+    "0.5": 0.6511200947036718,
+    "0.7": 0.6431819051989884
+  },
+  "mean_arrival_time_by_braak_stage": {
+    "1": 0.17500000000000002,
+    "3": 0.38750000000000007,
+    "4": 0.9125,
+    "5": 1.9117647058823533,
+    "6": 1.815
+  },
+  "seed_sweep": {
+    "entorhinal_rank": 1,
+    "n_seeds": 41,
+    "top5": [
+      [
+        "entorhinal",
+        0.6511200947036718
+      ],
+      [
+        "temporalpole",
+        0.5052180545818922
+      ],
+      [
+        "parahippocampal",
+        0.5000391168477378
+      ],
+      [
+        "fusiform",
+        0.4689769545375708
+      ],
+      [
+        "lingual",
+        0.37193731979729117
+      ]
+    ],
+    "median_rho_all_seeds": 0.051939197348459434
+  },
+  "rewired_null": {
+    "n": 200,
+    "mean_rho": 0.1306636230651127,
+    "p95_rho": 0.3143649842321005,
+    "p_value": 0.004975124378109453
+  },
+  "hub_only_baseline_rho": 0.04361085329075088
+}

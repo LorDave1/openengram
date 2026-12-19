@@ -31,7 +31,7 @@ Each module is a self-contained folder with its own README, code and results.
 | Module | Status | Question |
 |---|---|---|
 | [`modules/eeg_dementia`](modules/eeg_dementia) | ✅ baseline working | Can a routine resting EEG tell Alzheimer's / FTD apart from healthy aging? |
-| [`modules/tau_spread_simulation`](modules/tau_spread_simulation) | 💡 open for contributors | Simulate how tau protein spreads along the brain's wiring (connectome). |
+| [`modules/tau_spread_simulation`](modules/tau_spread_simulation) | ✅ first baseline (network diffusion) | Simulate how tau protein spreads along the brain's wiring (connectome), and compare with Braak stages. |
 | [`modules/drug_repurposing`](modules/drug_repurposing) | ✅ first baseline (Hetionet) | Find existing approved drugs that may be relevant, using knowledge graphs, and test how much to trust the rankings. |
 | [`modules/speech_markers`](modules/speech_markers) | 💡 open for contributors | Early signs of cognitive decline in speech and language. |
 

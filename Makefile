@@ -77,3 +77,10 @@ eeg-features-brainlat:
 
 eeg-brainlat:
 	nice -n 10 $(PY) modules/eeg_dementia/src/evaluate_brainlat.py --linear-only
+
+# Tau spread simulation (modules/tau_spread_simulation). Light: ~25 s, < 1 GB RAM.
+data-connectome:
+	bash scripts/download_connectome.sh
+
+tau-spread:
+	nice -n 10 $(PY) modules/tau_spread_simulation/src/ndm.py --plot
