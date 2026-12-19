@@ -1,13 +1,98 @@
 # tau_spread_simulation
 
-**Status:** 💡 open for contributors. Nothing implemented yet.
+**Status:** ✅ first baseline working (network diffusion model on an open connectome).
 
 ## Question
-Simulate how misfolded tau protein spreads along the brain's structural network (network diffusion models on a connectome), and compare with known Braak staging / tau-PET patterns.
 
-## Possible data
-Open connectomes (check license), e.g. averaged atlases shipped with open tools; open tau-PET summaries if available.
+In Alzheimer's disease, an abnormal form of the protein **tau** builds up in the brain in a
+strikingly regular order. Pathologists describe that order as the **Braak stages**: it starts in
+the entorhinal cortex (a small patch of medial temporal lobe), then the hippocampus and nearby
+temporal areas, then wider temporal and parietal cortex, and only at the end the primary visual
+and motor cortex.
 
-## Want to lead this?
-Open an issue titled "[tau_spread_simulation] proposal" with your plan, the data you'd use and its license.
-Follow the rules in [CONTRIBUTING.md](../../CONTRIBUTING.md) and [SAFETY.md](../../SAFETY.md).
+One popular explanation is that tau spreads along the brain's own wiring, like something diffusing
+through a network. This module asks a concrete version of that:
+
+> If you put tau in the entorhinal cortex of a **healthy** group-average connectome and let it
+> simply diffuse, does it reach the other regions in Braak order?
+
+## What we did
+
+* **Connectome:** group-average structural connectivity from the
+  [ENIGMA Toolbox](https://github.com/MICA-MNI/ENIGMA) (HCP subjects, BSD-3 licensed, ~26 KB),
+  Desikan-Killiany parcellation: 68 cortical + 14 subcortical regions.
+* **Model:** the network diffusion model of
+  [Raj, Kuceyeski & Weiner (2012)](https://doi.org/10.1016/j.neuron.2011.12.040):
+  `x(t) = exp(-L t) x0`, where `L` is the normalised graph Laplacian and `x0` is all tau in the seed.
+* **Score:** for each region, the model time at which it reaches half its own maximum ("arrival
+  time"); then the Spearman correlation between arrival time and that region's Braak stage, using
+  the tau-PET Braak ROI grouping of Schöll et al. 2016 / Cho et al. 2016 (72 of the 82 regions have
+  a Braak stage).
+* **Honest baselines**, because a single number means nothing on its own:
+  1. run the same model from **every** region as the seed (41 bilateral regions);
+  2. run it on **200 degree-preserving rewired** connectomes (same regions, same number and
+     strength of connections, wiring shuffled);
+  3. a model with **no diffusion at all**: regions with more connections simply get tau earlier.
+
+## Results
+
+`results/tau_spread/ndm_braak.json`, figure `results/tau_spread/ndm_braak.png`.
+
+| | Spearman rho with Braak stage |
+|---|---|
+| **Entorhinal seed, real connectome** | **0.65** |
+| Rewired connectomes (200 runs), mean | 0.13 (95th percentile 0.31) → p = 0.005 |
+| Median over all 41 possible seeds | 0.05 |
+| "More connections = earlier", no diffusion | 0.04 |
+
+* The entorhinal cortex is the **best of all 41 possible seeds** (next: temporal pole 0.51,
+  parahippocampal 0.50, fusiform 0.47 — all medial-temporal neighbours).
+* The result depends on the **real wiring**: shuffling the connections while keeping each region's
+  number and strength of connections destroys it (p = 0.005).
+* It is not just "hubs first": the connection-count-only model scores ~0.
+* Mean arrival time rises with stage: I-II 0.18, III 0.39, IV 0.91, V 1.91 (arbitrary units).
+
+### What does *not* work
+
+**Braak V and VI are not separated.** Stage VI (primary visual and motor cortex) arrives at 1.82,
+*slightly earlier* than stage V (1.91) — the wrong order. Plain diffusion gets the early, medial
+temporal part of the Braak sequence right and then flattens out: in the model the whole cortex
+fills up at roughly the same late time, while in real brains the primary sensory and motor areas
+are spared until the very end. So this baseline reproduces the beginning of the story, not the end.
+
+The score is stable across arrival thresholds (rho 0.63-0.65 for 20%-70% of regional max), so that
+gap is a property of the model, not of our scoring choice.
+
+## Honest limits
+
+* The connectome is a **group average of healthy young adults**, not of people with dementia.
+* Braak stages are **post-mortem pathology grouped into coarse regions**; mapping them onto a
+  68-region atlas loses detail, and 10 subcortical regions have no stage at all.
+* Diffusion is **linear and passive**: no production of tau, no clearance, no selective
+  vulnerability of particular cell types, no amyloid. Models that add those terms (e.g. network
+  diffusion with local growth, or "epidemic spreading" models) are the obvious next step.
+* Model time is in **arbitrary units**: nothing here is calibrated to years, and nothing here
+  applies to any individual person. Research only, not a medical device (see [SAFETY.md](../../SAFETY.md)).
+
+## Reproduce
+
+```bash
+make setup
+make data-connectome     # ~26 KB
+make tau-spread          # ~25 s on 4 cores
+```
+
+## Open for contributors
+
+Good next steps, roughly in order of difficulty:
+
+1. **Add tau production and clearance** (`dx/dt = -beta L x + alpha x (1-x)`) and check whether
+   Braak V vs VI finally separates.
+2. **Selective vulnerability:** weight regions by an open gene-expression map (e.g. MAPT expression
+   from the Allen Human Brain Atlas) and see if it helps.
+3. **Compare with real tau-PET:** published group-average tau-PET SUVR per Desikan-Killiany region
+   (if an openly licensed table exists) instead of coarse Braak stages.
+4. **Other connectomes:** does the result hold on a different atlas or a different group average?
+
+Open an issue titled `[tau_spread_simulation] <your idea>` before starting a big piece of work, and
+read [CONTRIBUTING.md](../../CONTRIBUTING.md).
