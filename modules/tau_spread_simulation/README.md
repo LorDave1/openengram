@@ -63,6 +63,14 @@ are spared until the very end. So this baseline reproduces the beginning of the 
 The score is stable across arrival thresholds (rho 0.63-0.65 for 20%-70% of regional max), so that
 gap is a property of the model, not of our scoring choice.
 
+**Follow-up:** we went after this gap in [LATE_STAGES.md](LATE_STAGES.md) — richer models
+(production, clearance, saturation), five regional "selective vulnerability" maps, a held-out
+test and a spin test. Short version: **we did not fix it, and we no longer think it is fixable
+at this resolution with this kind of model.** Adding production and clearance makes the fit
+*worse*; vulnerability weighting only helps while the parameters can see the answer; and
+moving one region (the cuneus) between stage V and stage VI, as published ROI definitions
+disagree about, removes the discrepancy altogether.
+
 ## Honest limits
 
 * The connectome is a **group average of healthy young adults**, not of people with dementia.
@@ -86,13 +94,19 @@ make tau-spread          # ~25 s on 4 cores
 
 Good next steps, roughly in order of difficulty:
 
-1. **Add tau production and clearance** (`dx/dt = -beta L x + alpha x (1-x)`) and check whether
-   Braak V vs VI finally separates.
-2. **Selective vulnerability:** weight regions by an open gene-expression map (e.g. MAPT expression
-   from the Allen Human Brain Atlas) and see if it helps.
+1. ~~**Add tau production and clearance** and check whether Braak V vs VI finally separates.~~
+   Done in [LATE_STAGES.md](LATE_STAGES.md) — it makes the fit worse.
+2. ~~**Selective vulnerability:** weight regions by an open gene-expression map.~~ Done — MAPT,
+   APOE, gene PC1, functional gradients and von Economo cortical types are all in
+   [LATE_STAGES.md](LATE_STAGES.md). None of them survives a held-out test.
 3. **Compare with real tau-PET:** published group-average tau-PET SUVR per Desikan-Killiany region
-   (if an openly licensed table exists) instead of coarse Braak stages.
-4. **Other connectomes:** does the result hold on a different atlas or a different group average?
+   instead of coarse Braak stages. We looked for an openly licensed table and found none — if you
+   know of one, please open an issue.
+4. **Other connectomes / finer parcellations:** does the result hold on a different atlas or a
+   different group average? The ENIGMA Toolbox also ships Schaefer-100/200/300/400 and Glasser-360
+   group averages, which would directly test whether Braak V vs VI is separable at finer
+   resolution — see [LATE_STAGES.md](LATE_STAGES.md).
+5. **The real myelin map** (HCP S1200 T1w/T2w), which our build environment could not download.
 
 Open an issue titled `[tau_spread_simulation] <your idea>` before starting a big piece of work, and
 read [CONTRIBUTING.md](../../CONTRIBUTING.md).

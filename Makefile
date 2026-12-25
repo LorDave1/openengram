@@ -84,3 +84,11 @@ data-connectome:
 
 tau-spread:
 	nice -n 10 $(PY) modules/tau_spread_simulation/src/ndm.py --plot
+
+# Late Braak stages: FKPP and regional vulnerability (modules/tau_spread_simulation).
+# ~21 MB of regional maps, ~12 min on 4 cores.
+data-regional-maps:
+	bash scripts/download_regional_maps.sh
+
+tau-late-stages:
+	nice -n 10 $(PY) modules/tau_spread_simulation/src/late_stages.py --plot
