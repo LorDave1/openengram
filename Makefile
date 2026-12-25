@@ -84,3 +84,11 @@ data-connectome:
 
 tau-spread:
 	nice -n 10 $(PY) modules/tau_spread_simulation/src/ndm.py --plot
+
+# One multi-site training set from ds004504 + BrainLat + ds005048. ~30 min on 4 cores.
+# Needs: make data data-ds005048 data-brainlat
+eeg-features-pooled:
+	nice -n 10 $(PY) modules/eeg_dementia/src/features_harmonized.py --hf 40 --datasets ds004504 brainlat ds005048
+
+eeg-pooled:
+	nice -n 10 $(PY) modules/eeg_dementia/src/evaluate_pooled.py
