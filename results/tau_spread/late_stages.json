@@ -1,0 +1,514 @@
+{
+  "what": "Late Braak stages in a network model of tau spread: diagnosis and richer models",
+  "connectome": "ENIGMA Toolbox HCP group-average structural connectivity, Desikan-Killiany 68 cortical + 14 subcortical (BSD-3)",
+  "seed": "bilateral entorhinal cortex",
+  "braak_conventions_linear_ndm": {
+    "adni_berkeley": {
+      "rho": 0.6523785947822724,
+      "auc_VI_after_V": 0.43676470588235294,
+      "mean_arrival_by_stage": {
+        "1": 0.2,
+        "3": 0.42500000000000004,
+        "4": 0.93125,
+        "5": 1.9382352941176473,
+        "6": 1.85
+      },
+      "note": "stage VI = pericalcarine, postcentral, cuneus, precentral, paracentral (ADNI UC Berkeley style); used by PR #31",
+      "n_scored": 72,
+      "n_stage_V": 34,
+      "n_stage_VI": 10
+    },
+    "therriault2022": {
+      "rho": 0.683497097683314,
+      "auc_VI_after_V": 0.5190972222222222,
+      "mean_arrival_by_stage": {
+        "1": 0.2,
+        "3": 0.42500000000000004,
+        "4": 0.93125,
+        "5": 1.9083333333333334,
+        "6": 1.9625000000000004
+      },
+      "note": "stage VI = paracentral, postcentral, precentral, pericalcarine; cuneus moved to stage V (Therriault et al. 2022)",
+      "n_scored": 72,
+      "n_stage_V": 36,
+      "n_stage_VI": 8
+    },
+    "merged_V_VI": {
+      "rho": 0.718737371309147,
+      "auc_VI_after_V": NaN,
+      "mean_arrival_by_stage": {
+        "1": 0.2,
+        "3": 0.42500000000000004,
+        "4": 0.93125,
+        "5": 1.9181818181818182
+      },
+      "note": "stages V and VI merged into one ROI, as in Scholl et al. 2016, Maass et al. 2017 and Baker et al. 2017",
+      "n_scored": 72,
+      "n_stage_V": 44,
+      "n_stage_VI": 0
+    }
+  },
+  "separability_V_vs_VI": {
+    "question": "Can ANY function of connectome topology or geometry tell Braak stage V regions from stage VI regions? This is fitted on the true labels, so it is an upper bound on what a spreading model could reach, not a model.",
+    "features": [
+      "log_strength",
+      "shortest_path_from_seed",
+      "log_communicability_from_seed",
+      "clustering",
+      "euclidean_from_seed"
+    ],
+    "n_stage_V": 34,
+    "n_stage_VI": 10,
+    "loo_auc": 0.7676470588235295,
+    "label_permutation_null_mean": 0.47248352941176475,
+    "label_permutation_null_p95": 0.7029411764705882,
+    "p_value": 0.014397120575884824,
+    "per_feature": {
+      "log_strength": {
+        "spearman_rho_with_stage_VI": -0.08114547013420659,
+        "p": 0.6005376853360694
+      },
+      "shortest_path_from_seed": {
+        "spearman_rho_with_stage_VI": 0.14093686918046405,
+        "p": 0.3614938434986075
+      },
+      "log_communicability_from_seed": {
+        "spearman_rho_with_stage_VI": -0.012812442652769462,
+        "p": 0.9342135130023778
+      },
+      "clustering": {
+        "spearman_rho_with_stage_VI": 0.1879489414127102,
+        "p": 0.22180410077484705
+      },
+      "euclidean_from_seed": {
+        "spearman_rho_with_stage_VI": 0.3715608369303144,
+        "p": 0.013016374882516632
+      }
+    }
+  },
+  "models": {
+    "M0_linear_diffusion": {
+      "rho": 0.6523785947822724,
+      "auc_VI_after_V": 0.43676470588235294,
+      "mean_arrival_by_stage": {
+        "1": 0.2,
+        "3": 0.42500000000000004,
+        "4": 0.93125,
+        "5": 1.9382352941176473,
+        "6": 1.85
+      },
+      "alpha": 0.0,
+      "gamma": 0.0,
+      "note": "plain network diffusion, as in PR #31"
+    },
+    "M1_fkpp": {
+      "rho": 0.6359924059256779,
+      "auc_VI_after_V": 0.36470588235294116,
+      "mean_arrival_by_stage": {
+        "1": 0.65,
+        "3": 1.3375000000000001,
+        "4": 1.5125000000000002,
+        "5": 1.7029411764705882,
+        "6": 1.6600000000000001
+      },
+      "alpha": 4.0,
+      "gamma": 0.0,
+      "note": "diffusion + logistic local production (homogeneous)"
+    },
+    "M2_fkpp_clearance": {
+      "rho": 0.6444386181233765,
+      "auc_VI_after_V": 0.3911764705882353,
+      "mean_arrival_by_stage": {
+        "1": 0.675,
+        "3": 1.35,
+        "4": 1.53125,
+        "5": 1.7205882352941178,
+        "6": 1.6800000000000002
+      },
+      "alpha": 4.0,
+      "gamma": 0.05,
+      "note": "diffusion + logistic production + uniform clearance"
+    },
+    "M3_vulnerability_weighted": {
+      "functional_gradient_1": {
+        "is_hand_picked_prior": false,
+        "spearman_rho_map_vs_braak_stage": -0.20175070132878006,
+        "map_only_rho": 0.20175070132878006,
+        "map_only_auc_VI_after_V": 0.9176470588235294,
+        "growth": {
+          "rho": 0.7188325090539018,
+          "auc_VI_after_V": 0.5955882352941176,
+          "mean_arrival_by_stage": {
+            "1": 0.15000000000000002,
+            "3": 0.32500000000000007,
+            "4": 0.51875,
+            "5": 1.0058823529411764,
+            "6": 1.1
+          },
+          "alpha": 0.25,
+          "gamma": 0.5,
+          "w": -0.5
+        },
+        "growth_fit_on_early_stages_only": {
+          "alpha": 1.0,
+          "gamma": 0.05,
+          "w": 0.0,
+          "rho_early_stages_fitted": 0.8366072165341366,
+          "rho_all_stages": 0.4735390026715173,
+          "auc_VI_after_V_heldout": 0.375
+        },
+        "capacity": {
+          "rho": 0.7470463888539278,
+          "auc_VI_after_V": 0.8426470588235294,
+          "mean_arrival_by_stage": {
+            "1": 0.7000000000000001,
+            "3": 1.5000000000000002,
+            "4": 1.5375,
+            "5": 1.7264705882352942,
+            "6": 1.8799999999999997
+          },
+          "alpha": 4.0,
+          "gamma": 0.1,
+          "w": -0.5
+        },
+        "capacity_fit_on_early_stages_only": {
+          "alpha": 4.0,
+          "gamma": 0.1,
+          "w": 0.25,
+          "rho_early_stages_fitted": 0.86361158174957,
+          "rho_all_stages": 0.5255615935720203,
+          "auc_VI_after_V_heldout": 0.24558823529411763
+        }
+      },
+      "functional_gradient_2": {
+        "is_hand_picked_prior": false,
+        "spearman_rho_map_vs_braak_stage": 0.15638765274652716,
+        "map_only_rho": 0.15638765274652716,
+        "map_only_auc_VI_after_V": 0.5264705882352941,
+        "growth": {
+          "rho": 0.6792607392071307,
+          "auc_VI_after_V": 0.5029411764705882,
+          "mean_arrival_by_stage": {
+            "1": 0.2,
+            "3": 0.375,
+            "4": 1.05,
+            "5": 2.2823529411764705,
+            "6": 2.19
+          },
+          "alpha": 0.25,
+          "gamma": 0.25,
+          "w": 0.25
+        },
+        "growth_fit_on_early_stages_only": {
+          "alpha": 1.0,
+          "gamma": 0.05,
+          "w": 0.0,
+          "rho_early_stages_fitted": 0.8366072165341366,
+          "rho_all_stages": 0.4735390026715173,
+          "auc_VI_after_V_heldout": 0.375
+        },
+        "capacity": {
+          "rho": 0.657322728583234,
+          "auc_VI_after_V": 0.4235294117647059,
+          "mean_arrival_by_stage": {
+            "1": 0.15000000000000002,
+            "3": 0.32500000000000007,
+            "4": 0.8125,
+            "5": 1.697058823529412,
+            "6": 1.5900000000000003
+          },
+          "alpha": 0.5,
+          "gamma": 0.5,
+          "w": 2.0
+        },
+        "capacity_fit_on_early_stages_only": {
+          "alpha": 1.0,
+          "gamma": 0.05,
+          "w": 0.0,
+          "rho_early_stages_fitted": 0.8366072165341366,
+          "rho_all_stages": 0.4735390026715173,
+          "auc_VI_after_V_heldout": 0.375
+        }
+      },
+      "gene_pc1": {
+        "is_hand_picked_prior": false,
+        "spearman_rho_map_vs_braak_stage": -0.4851232149373492,
+        "map_only_rho": 0.4851232149373492,
+        "map_only_auc_VI_after_V": 0.6705882352941176,
+        "growth": {
+          "rho": 0.6550190848038633,
+          "auc_VI_after_V": 0.4176470588235294,
+          "mean_arrival_by_stage": {
+            "1": 0.15000000000000002,
+            "3": 0.375,
+            "4": 1.3125,
+            "5": 2.9029411764705886,
+            "6": 2.66
+          },
+          "alpha": 0.5,
+          "gamma": 0.5,
+          "w": -0.25
+        },
+        "growth_fit_on_early_stages_only": {
+          "alpha": 1.0,
+          "gamma": 0.05,
+          "w": 0.0,
+          "rho_early_stages_fitted": 0.8366072165341366,
+          "rho_all_stages": 0.4735390026715173,
+          "auc_VI_after_V_heldout": 0.375
+        },
+        "capacity": {
+          "rho": 0.6751918555686653,
+          "auc_VI_after_V": 0.4338235294117647,
+          "mean_arrival_by_stage": {
+            "1": 0.625,
+            "3": 1.4125,
+            "4": 1.68125,
+            "5": 1.9147058823529415,
+            "6": 1.8699999999999999
+          },
+          "alpha": 4.0,
+          "gamma": 0.05,
+          "w": -1.0
+        },
+        "capacity_fit_on_early_stages_only": {
+          "alpha": 1.0,
+          "gamma": 0.0,
+          "w": -0.25,
+          "rho_early_stages_fitted": 0.8383221688529279,
+          "rho_all_stages": 0.5751829999943596,
+          "auc_VI_after_V_heldout": 0.36323529411764705
+        }
+      },
+      "MAPT": {
+        "is_hand_picked_prior": false,
+        "spearman_rho_map_vs_braak_stage": -0.08240528973475521,
+        "map_only_rho": 0.08240528973475521,
+        "map_only_auc_VI_after_V": 0.5911764705882353,
+        "growth": {
+          "rho": 0.6516646408307509,
+          "auc_VI_after_V": 0.4514705882352941,
+          "mean_arrival_by_stage": {
+            "1": 0.15000000000000002,
+            "3": 0.375,
+            "4": 1.4625000000000001,
+            "5": 2.947058823529412,
+            "6": 2.7300000000000004
+          },
+          "alpha": 0.5,
+          "gamma": 0.5,
+          "w": 0.25
+        },
+        "growth_fit_on_early_stages_only": {
+          "alpha": 1.0,
+          "gamma": 0.05,
+          "w": 0.0,
+          "rho_early_stages_fitted": 0.8366072165341366,
+          "rho_all_stages": 0.4735390026715173,
+          "auc_VI_after_V_heldout": 0.375
+        },
+        "capacity": {
+          "rho": 0.666552486904227,
+          "auc_VI_after_V": 0.4426470588235294,
+          "mean_arrival_by_stage": {
+            "1": 0.15000000000000002,
+            "3": 0.3375,
+            "4": 0.8375000000000001,
+            "5": 1.7676470588235293,
+            "6": 1.7
+          },
+          "alpha": 0.5,
+          "gamma": 0.5,
+          "w": -0.5
+        },
+        "capacity_fit_on_early_stages_only": {
+          "alpha": 1.0,
+          "gamma": 0.05,
+          "w": 0.25,
+          "rho_early_stages_fitted": 0.8401607287865839,
+          "rho_all_stages": 0.4556932967214507,
+          "auc_VI_after_V_heldout": 0.38235294117647056
+        }
+      },
+      "APOE": {
+        "is_hand_picked_prior": false,
+        "spearman_rho_map_vs_braak_stage": -0.5753970355621091,
+        "map_only_rho": 0.5753970355621091,
+        "map_only_auc_VI_after_V": 0.9205882352941176,
+        "growth": {
+          "rho": 0.7776644857016493,
+          "auc_VI_after_V": 0.7411764705882353,
+          "mean_arrival_by_stage": {
+            "1": 1.2000000000000002,
+            "3": 2.3625000000000003,
+            "4": 2.5562500000000004,
+            "5": 2.870588235294118,
+            "6": 2.99
+          },
+          "alpha": 2.0,
+          "gamma": 0.05,
+          "w": 0.25
+        },
+        "growth_fit_on_early_stages_only": {
+          "alpha": 1.0,
+          "gamma": 0.05,
+          "w": 0.0,
+          "rho_early_stages_fitted": 0.8366072165341366,
+          "rho_all_stages": 0.4735390026715173,
+          "auc_VI_after_V_heldout": 0.375
+        },
+        "capacity": {
+          "rho": 0.7932323905934141,
+          "auc_VI_after_V": 0.8632352941176471,
+          "mean_arrival_by_stage": {
+            "1": 0.925,
+            "3": 1.85,
+            "4": 1.9375,
+            "5": 2.1882352941176473,
+            "6": 2.3899999999999997
+          },
+          "alpha": 4.0,
+          "gamma": 0.5,
+          "w": -1.0
+        },
+        "capacity_fit_on_early_stages_only": {
+          "alpha": 1.0,
+          "gamma": 0.05,
+          "w": 0.0,
+          "rho_early_stages_fitted": 0.8366072165341366,
+          "rho_all_stages": 0.4735390026715173,
+          "auc_VI_after_V_heldout": 0.375
+        }
+      },
+      "economo_primary_fraction": {
+        "is_hand_picked_prior": true,
+        "spearman_rho_map_vs_braak_stage": 0.07630516734359873,
+        "map_only_rho": 0.07630516734359873,
+        "map_only_auc_VI_after_V": 0.8558823529411764,
+        "growth": {
+          "rho": 0.6444386181233765,
+          "auc_VI_after_V": 0.3911764705882353,
+          "mean_arrival_by_stage": {
+            "1": 0.675,
+            "3": 1.35,
+            "4": 1.53125,
+            "5": 1.7205882352941178,
+            "6": 1.6800000000000002
+          },
+          "alpha": 4.0,
+          "gamma": 0.05,
+          "w": 0.0
+        },
+        "growth_fit_on_early_stages_only": {
+          "alpha": 1.0,
+          "gamma": 0.05,
+          "w": 0.0,
+          "rho_early_stages_fitted": 0.8366072165341366,
+          "rho_all_stages": 0.4735390026715173,
+          "auc_VI_after_V_heldout": 0.375
+        },
+        "capacity": {
+          "rho": 0.661699917224288,
+          "auc_VI_after_V": 0.43676470588235294,
+          "mean_arrival_by_stage": {
+            "1": 0.15000000000000002,
+            "3": 0.3375,
+            "4": 0.8375000000000001,
+            "5": 1.7647058823529411,
+            "6": 1.6900000000000002
+          },
+          "alpha": 0.5,
+          "gamma": 0.5,
+          "w": 1.0
+        },
+        "capacity_fit_on_early_stages_only": {
+          "alpha": 1.0,
+          "gamma": 0.05,
+          "w": 0.0,
+          "rho_early_stages_fitted": 0.8366072165341366,
+          "rho_all_stages": 0.4735390026715173,
+          "auc_VI_after_V_heldout": 0.375
+        }
+      }
+    },
+    "_multiple_comparisons": "6 vulnerability maps x 2 coupling targets = 12 model families were searched, each over alpha, gamma and w. A Bonferroni threshold for the spin tests below is 0.05/12 = 0.0042."
+  },
+  "gene_context": {
+    "note": "absolute Spearman rho between each stable AHBA gene's regional expression and Braak stage, over the regions where both are defined. A gene picked out of 12,668 needs this context before it means anything.",
+    "n_genes": 12668,
+    "n_regions": 70,
+    "max_abs_rho": 0.7863807449913806,
+    "p95_abs_rho": 0.630642461907431,
+    "median_abs_rho": 0.29601588750920027,
+    "MAPT": {
+      "abs_rho": 0.09665254261556697,
+      "percentile_among_all_genes": 16.000947268708558,
+      "n_genes_with_larger_abs_rho": 10641
+    },
+    "APOE": {
+      "abs_rho": 0.5827113755376322,
+      "percentile_among_all_genes": 91.277233975371,
+      "n_genes_with_larger_abs_rho": 1105
+    }
+  },
+  "rewired_null_same_grid_search": {
+    "n": 200,
+    "mean_rho": 0.37314090360898206,
+    "p95_rho": 0.43042490422847507,
+    "p_value_vs_best_fkpp": 0.004975124378109453,
+    "note": "degree-preserving rewired connectomes, searched over the same alpha/gamma grid as the real connectome, so the comparison is like with like"
+  },
+  "spin_test_vulnerability_maps": {
+    "note": "parcel-level spin test: the map is rotated on the conte69 sphere, keeping its spatial autocorrelation, and the model is re-run with the fitted parameters. A map that only beats a random reshuffle has shown nothing.",
+    "maps": {
+      "functional_gradient_1": {
+        "target": "capacity",
+        "observed_rho": 0.7470463888539278,
+        "n_spin": 1000,
+        "spun_mean_rho": 0.5575605897407049,
+        "spun_p95_rho": 0.6579824278005314,
+        "p_value": 0.000999000999000999
+      },
+      "functional_gradient_2": {
+        "target": "growth",
+        "observed_rho": 0.6792607392071307,
+        "n_spin": 1000,
+        "spun_mean_rho": 0.6378871446128614,
+        "spun_p95_rho": 0.6777022391643542,
+        "p_value": 0.04295704295704296
+      },
+      "gene_pc1": {
+        "target": "capacity",
+        "observed_rho": 0.6751918555686653,
+        "n_spin": 1000,
+        "spun_mean_rho": 0.6133769937381114,
+        "spun_p95_rho": 0.6757975415424309,
+        "p_value": 0.05194805194805195
+      },
+      "MAPT": {
+        "target": "capacity",
+        "observed_rho": 0.666552486904227,
+        "n_spin": 1000,
+        "spun_mean_rho": 0.6422148686844175,
+        "spun_p95_rho": 0.666552486904227,
+        "p_value": 0.0959040959040959
+      },
+      "APOE": {
+        "target": "capacity",
+        "observed_rho": 0.7932323905934141,
+        "n_spin": 1000,
+        "spun_mean_rho": 0.5189992857922404,
+        "spun_p95_rho": 0.6482805732878685,
+        "p_value": 0.000999000999000999
+      },
+      "economo_primary_fraction": {
+        "target": "capacity",
+        "observed_rho": 0.661699917224288,
+        "n_spin": 1000,
+        "spun_mean_rho": 0.6624698933886031,
+        "spun_p95_rho": 0.6729231675051968,
+        "p_value": 0.8061938061938062
+      }
+    }
+  }
+}
